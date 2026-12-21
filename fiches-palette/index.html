@@ -5,36 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiches palette</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../outils.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eee8e0);--panel:light-dark(#fff,#221f1c);--line:light-dark(#c9c4bc,#3a3531);--acc:#c8371e;--mute:light-dark(#5d5850,#a59d92)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--panel:var(--card);--line:var(--ln);--acc:var(--t1);--mute:var(--mut)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{max-width:1240px;margin:0 auto;padding:22px 20px 8px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
-h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
-header p{margin:0;color:var(--mute)}
-.back{flex-basis:100%;color:var(--mute);text-decoration:none;font-weight:600;padding:4px 0}
-.back:hover{color:var(--ink)}
-main{max-width:1240px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:18px;display:grid;gap:12px}
 label[hidden]{display:none}
 label{display:grid;gap:4px;font-weight:600;font-size:14px}
 label small{font-weight:400;color:var(--mute)}
-input,select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:light-dark(#fff,#151311);color:var(--ink);width:100%}
+input,select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .qty input{font-size:28px;font-weight:800;text-align:center}
 .steps{display:flex;gap:6px}
 .steps button{flex:1}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-size:18px;min-height:54px}
+button.go{background:var(--yl);border-color:var(--yl);color:#0f1b3f;font-size:18px;min-height:54px;border-radius:999px}
 button.ghost{border-color:var(--line);font-weight:600}
 .msg{font-size:14px;min-height:1.4em;color:var(--mute)}
 .msg.err{color:var(--acc);font-weight:600}
@@ -44,12 +39,12 @@ button.ghost{border-color:var(--line);font-weight:600}
 h2{margin:4px 0 0;font-size:15px}
 .eanrow{display:flex;gap:8px;margin-top:-6px}
 .eanrow input{flex:1;font-size:18px;font-weight:700;letter-spacing:1px}
-.msg.ok{color:light-dark(#1d6b35,#7fd39a);font-weight:600}
+.msg.ok{color:var(--r1);font-weight:600}
 .msg a{color:inherit}
 .mode{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .mode button{border:0;border-radius:0;min-height:44px}
 .mode button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
-button.add{border-color:var(--acc);color:var(--acc);font-size:17px;min-height:50px}
+button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:17px;min-height:50px}
 [hidden]{display:none!important}
 .lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .lines li{display:grid;grid-template-columns:64px minmax(0,1fr) 40px;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px}
@@ -60,8 +55,8 @@ button.add{border-color:var(--acc);color:var(--acc);font-size:17px;min-height:50
 .lines .empty{display:block;border-style:dashed;color:var(--mute);font-size:14px;text-align:center;padding:12px}
 #lk{margin-top:-8px}
 </style>
-<header>
-  <a class="back" href="../">← Menu</a>
+<header class="top t-pal">
+  <div><a class="pill" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Menu</a></div>
   <h1>Fiches palette</h1>
   <p>Remplissez, vérifiez l'aperçu, téléchargez le PDF A4 et imprimez.</p>
 </header>

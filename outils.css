@@ -1,0 +1,25 @@
+/* Style commun des outils, repris de la page Catalogue */
+:root{
+--disp:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+--body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+--bg:#f2f5fb;--card:#ffffff;--ink:#0f1b3f;--mut:#58648a;--ln:#d8e0f1;--soft:#edf1fb;
+--blue:#2a54b8;--yl:#ffd23f;--on:#ffffff;--sh:0 12px 34px rgba(24,48,120,.12);
+--k1:#2a54b8;--k2:#16327a;--r1:#0e8a90;--r2:#075459;--m1:#c9822a;--m2:#8a4d12;--t1:#d8503c;--t2:#9c2c20;
+color-scheme:light dark
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#16203f;--ink:#ecf0fc;--mut:#9ba7cc;--ln:#27325e;--soft:#1c2850;--blue:#86a8ff;--sh:0 12px 34px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#16203f;--ink:#ecf0fc;--mut:#9ba7cc;--ln:#27325e;--soft:#1c2850;--blue:#86a8ff;--sh:0 12px 34px rgba(0,0,0,.5);color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+/* Bandeau en haut des pages, comme les rayons du catalogue */
+.top{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px))}
+.top::before{content:"";position:absolute;inset:0;opacity:.14;background:var(--pat);pointer-events:none}
+.top>*{position:relative;max-width:1240px;margin-inline:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font:600 14px/1 var(--body);background:rgba(255,255,255,.2);border-radius:99px;padding:9px 14px 9px 10px}
+.pill:hover{background:rgba(255,255,255,.3)}
+.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.top h1{margin:16px auto 4px;font:800 clamp(34px,9vw,52px)/1 var(--disp);letter-spacing:-.02em;color:#fff;border:0;padding:0}
+.top p{margin:0 auto;opacity:.92;font-size:15px;color:#fff}
+.t-roll{--c1:var(--r1);--c2:var(--r2);--pat:repeating-radial-gradient(circle at 85% 50%,transparent 0 22px,#fff 22px 24px)}
+.t-pal{--c1:var(--m1);--c2:var(--m2);--pat:repeating-linear-gradient(90deg,transparent 0 7px,#000 7px 8px,transparent 8px 19px)}
+.t-cat{--c1:var(--k1);--c2:var(--k2);--pat:repeating-linear-gradient(105deg,transparent 0 46px,#fff 46px 48px,transparent 48px 120px)}

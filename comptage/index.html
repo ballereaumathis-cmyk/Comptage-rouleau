@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comptage rouleaux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../outils.css">
 <style>
 /* VOICE: outil de rayon, net et rapide, lisible debout avec un mètre à la main
    IDEA: une fiche de comptage d'inventaire — grosses cases, gros résultat
    PICTURE: le résultat calculé en direct, très grand, à côté de la coupe du rouleau
-   COLOUR and TYPE: blanc, noir, rouge signal #e4002b, un gris ; Archivo large 800
+   COLOUR and TYPE: style commun outils.css (repris du catalogue), sarcelle pour ce rayon
    LAYOUT: saisie + résultat en haut, liste d'inventaire et totaux dessous */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a0a0a0);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#1a1a1a);--red:#e4002b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--grey:var(--mut);--line:var(--ln);--soft:var(--card);--red:var(--r1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
 .band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1100px;margin:0 auto}
-header.band{border-top:8px solid var(--ink);padding-bottom:8px}
-.back{display:inline-block;color:var(--grey);text-decoration:none;font-weight:600;margin-bottom:10px;padding:6px 0}
-.back:hover{color:var(--ink)}
-h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.result{box-shadow:var(--sh)}
+.btn.main{background:var(--yl)!important;border-color:var(--yl)!important;color:#0f1b3f!important}
+h1{font-family:var(--disp);letter-spacing:-.02em;font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--grey);margin:0}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -34,7 +33,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 .seg button+button{border-left:2px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .result{background:var(--soft);border-radius:10px;padding:clamp(18px,3vw,28px);position:sticky;top:12px}
-.big{font-stretch:112%;font-weight:800;font-size:clamp(52px,12vw,92px);line-height:1;color:var(--red);white-space:nowrap}
+.big{font-family:var(--disp);letter-spacing:-.02em;font-weight:800;font-size:clamp(52px,12vw,92px);line-height:1;color:var(--red);white-space:nowrap}
 .big small{font-size:.4em;color:var(--ink);margin-left:6px}
 .rlabel{font-weight:600;margin-bottom:4px}
 .steps{margin:16px 0 0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
@@ -44,10 +43,10 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 .btn.main{background:var(--red);border-color:var(--red);color:#fff;width:100%;margin-top:18px;font-size:19px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 svg.roll{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 14px}
-h2{font-stretch:112%;font-weight:800;font-size:28px;margin:0 0 14px;border-top:4px solid var(--ink);padding-top:14px}
+h2{font-family:var(--disp);letter-spacing:-.02em;font-weight:800;font-size:28px;margin:0 0 14px;border-top:4px solid var(--ink);padding-top:14px}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .tot{background:var(--soft);border-radius:8px;padding:14px}
-.tot .n{font-stretch:112%;font-weight:800;font-size:30px;white-space:nowrap}
+.tot .n{font-family:var(--disp);letter-spacing:-.02em;font-weight:800;font-size:30px;white-space:nowrap}
 .tot .l{font-size:14px;color:var(--grey)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
@@ -81,10 +80,10 @@ input[type=range]{flex:1;min-width:140px;height:44px;accent-color:var(--red)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band">
-  <a class="back" href="../">← Menu</a>
+<header class="top t-roll">
+  <div><a class="pill" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Menu</a></div>
   <h1>Comptage des rouleaux</h1>
-  <p class="sub">Mesurez le tour du rouleau, comptez les spires, ajoutez à l'inventaire.</p>
+  <p>Mesurez le tour du rouleau, comptez les spires, ajoutez à l'inventaire.</p>
 </header>
 
 

@@ -2,32 +2,66 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Outils rayon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="outils.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a0a0a0);--red:#e4002b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;border-top:8px solid var(--ink);padding:24px 16px}
-main{width:100%;max-width:440px}
-h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0 0 28px}
-nav{display:grid;gap:14px}
-a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:0 24px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font-size:22px;font-weight:800}
-a::after{content:"→";color:var(--red);font-size:26px}
-a:hover{background:var(--ink);color:var(--bg)}
-a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);overflow-x:hidden}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.home{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:520px;padding-top:env(safe-area-inset-top,0px)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+.brand{background:var(--yl);color:#0f1b3f;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.hd small{color:var(--mut);font-size:13px}
+.stack{flex:1;min-height:0;display:flex;flex-direction:column;--cut:clamp(26px,6vh,60px)}
+.tile{position:relative;flex:1 1 0;min-height:0;margin-top:calc(6px - var(--cut));display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--on);overflow:hidden;
+ padding:calc(var(--cut)*.55) max(22px,env(safe-area-inset-right,0px)) calc(var(--cut)*.4) max(22px,env(safe-area-inset-left,0px));
+ background:linear-gradient(120deg,var(--c1),var(--c2));clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);-webkit-tap-highlight-color:transparent}
+.tile:first-child{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
+.tile:last-child{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.tile:nth-child(even){flex-direction:row-reverse;text-align:right}
+.tile::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background:var(--pat)}
+.tile:focus-visible{outline:4px solid var(--yl);outline-offset:-8px}
+.tx{position:relative;z-index:1;max-width:64%}
+.tx h2{margin:0;font:800 clamp(30px,8.8vw,70px)/.95 var(--disp);letter-spacing:-.025em;text-wrap:balance}
+.tx p{margin:10px 0 0;font-size:clamp(12.5px,3.2vw,16px);opacity:.92}
+.art{position:relative;z-index:1;flex:none;width:clamp(92px,30vw,190px);aspect-ratio:1;transition:transform .2s}
+.art svg{width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.tile:active .art{transform:scale(.94)}
+.tile{animation:tin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes tin{from{opacity:0;transform:translateY(40px)}}
+@media (min-width:880px){
+ .stack{flex-direction:row;--cutx:clamp(40px,7vw,110px)}
+ .tile,.tile:nth-child(even){flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;margin-top:0;margin-left:calc(6px - var(--cutx));
+  padding:max(28px,5vh) calc(var(--cutx) + 8px);clip-path:polygon(var(--cutx) 0,100% 0,calc(100% - var(--cutx)) 100%,0 100%)}
+ .tile:first-child{margin-left:0;padding-left:max(28px,env(safe-area-inset-left,0px));clip-path:polygon(0 0,100% 0,calc(100% - var(--cutx)) 100%,0 100%)}
+ .tile:last-child{clip-path:polygon(var(--cutx) 0,100% 0,100% 100%,0 100%)}
+ .tx{max-width:100%}
+ .tx h2{font-size:clamp(28px,3.6vw,54px)}
+ .art{width:clamp(110px,15vw,210px);align-self:flex-end}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Outils rayon</h1>
-  <nav>
-    <a href="comptage/">Comptage rouleaux</a>
-    <a href="fiches-palette/">Fiches palette</a>
-    <a href="catalogue/">Catalogue</a>
+<div class="home">
+  <div class="hd g"><span class="brand">Outils rayon</span><small>3 outils</small></div>
+  <nav class="stack" aria-label="Outils">
+    <a class="tile t-roll" href="comptage/" style="--i:0">
+      <div class="tx"><h2>Comptage rouleaux</h2><p>Mètres carrés d'un rouleau entamé</p></div>
+      <div class="art"><svg viewBox="0 0 100 100"><ellipse cx="34" cy="50" rx="20" ry="30"/><ellipse cx="34" cy="50" rx="12" ry="18"/><ellipse cx="34" cy="50" rx="5" ry="8"/><path d="M34 20H80M34 80H80M80 20c11 0 20 13 20 30s-9 30-20 30"/></svg></div>
+    </a>
+    <a class="tile t-pal" href="fiches-palette/" style="--i:1">
+      <div class="tx"><h2>Fiches palette</h2><p>Quantité et code-barres, prêts à imprimer</p></div>
+      <div class="art"><svg viewBox="0 0 100 100"><rect x="14" y="44" width="34" height="28" rx="2"/><rect x="52" y="44" width="34" height="28" rx="2"/><rect x="32" y="16" width="34" height="28" rx="2"/><path d="M8 72H92M8 82H92M14 72V82M50 72V82M86 72V82"/></svg></div>
+    </a>
+    <a class="tile t-cat" href="catalogue/" style="--i:2">
+      <div class="tx"><h2>Catalogue</h2><p>Salle de bain et sol, prix et devis</p></div>
+      <div class="art"><svg viewBox="0 0 100 100"><path d="M50 26C40 18 24 16 10 18V80C24 78 40 80 50 88C60 80 76 78 90 80V18C76 16 60 18 50 26Z"/><path d="M50 26V88M20 32C28 31 36 32 42 35M20 44C28 43 36 44 42 47M58 35C64 32 72 31 80 32M58 47C64 44 72 43 80 44"/></svg></div>
+    </a>
   </nav>
-</main>
+</div>
 </body>
 </html>
