@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Promos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../outils.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top t-promo">
+  <div><a class="pill" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Menu</a></div>
+  <h1>Promos</h1>
+  <p id="sub">Les offres en cours sur castorama.fr, par rayon.</p>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
+.note{margin:0 0 14px;font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips button{flex:none;font:600 15px/1 var(--body);min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips button small{opacity:.65;margin-left:4px}
+.chips button:focus-visible,.card a:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--t1)}
+.card .rz{font-size:13px;font-weight:600;color:var(--mut)}
+.card .big{font:800 clamp(30px,6vw,40px)/1 var(--disp);letter-spacing:-.02em;color:var(--t1)}
+.card h2{margin:0;font:700 20px/1.2 var(--disp)}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tg{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.tg.cd{background:var(--yl);color:#0f1b3f}
+.tg.urg{background:var(--t1);color:#fff}
+.card a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue);font-weight:700;text-decoration:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 16px;background:var(--card);border-radius:20px}
+</style>
+<main>
+  <p class="note" id="maj">Outil non officiel · offres relevées sur castorama.fr, à confirmer en magasin.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filtrer par rayon"></div>
+  <div class="grid" id="grid"><p class="empty">Chargement des offres…</p></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const long=s=>day(s).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const ORDER=["Salle de bain","Sol","Tous rayons"];
+let offres=[],rayon="Tous";
+function dates(o){
+  const t=today();
+  if(o.fin){
+    const n=Math.round((day(o.fin)-t)/864e5);
+    const urg=n===0?"Dernier jour":n===1?"Plus qu'un jour":n<=7?`Plus que ${n} jours`:"";
+    const from=o.debut&&day(o.debut)>t?`Du ${long(o.debut)} au ${long(o.fin)}`:`Jusqu'au ${long(o.fin)}`;
+    return `<span class="tg">${esc(from)}</span>`+(urg?`<span class="tg urg">${urg}</span>`:"");
+  }
+  return `<span class="tg">Dates à confirmer</span>`;
+}
+function card(o){
+  const url=/^https:\/\/www\.castorama\.fr\//.test(o.url||"")?o.url:"";
+  return `<article class="card"><span class="rz">${esc(o.rayon)}</span>${o.remise?`<div class="big">${esc(o.remise)}</div>`:""}<h2>${esc(o.titre)}</h2>${o.detail?`<p>${esc(o.detail)}</p>`:""}<div class="tags">${o.cartes?`<span class="tg cd">Cartes ${esc(o.cartes)}</span>`:""}${dates(o)}</div>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Voir sur castorama.fr →</a>`:""}</article>`;
+}
+function draw(){
+  const rs={};offres.forEach(o=>rs[o.rayon]=(rs[o.rayon]||0)+1);
+  const names=Object.keys(rs).sort((a,b)=>{const ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||rs[b]-rs[a]||a.localeCompare(b)});
+  if(rayon!=="Tous"&&!rs[rayon])rayon="Tous";
+  $("chips").innerHTML=[["Tous",offres.length],...names.map(n=>[n,rs[n]])].map(([n,c])=>`<button type="button" data-r="${esc(n)}" aria-pressed="${n===rayon}">${esc(n)}<small>${c}</small></button>`).join("");
+  const list=offres.filter(o=>rayon==="Tous"||o.rayon===rayon);
+  $("grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">Aucune offre en cours relevée${rayon==="Tous"?"":" pour ce rayon"}.</p>`;
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rayon=b.dataset.r;try{localStorage.setItem("promos.rayon",rayon)}catch(_){}draw()});
+try{rayon=localStorage.getItem("promos.rayon")||"Tous"}catch(_){}
+fetch("promos.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const t=today();
+  offres=(d.offres||[]).filter(o=>!o.fin||day(o.fin)>=t).sort((a,b)=>(a.fin||"9999").localeCompare(b.fin||"9999"));
+  if(d.maj)$("maj").textContent=`Mis à jour le ${long(d.maj)} · outil non officiel, offres relevées sur castorama.fr, à confirmer en magasin.`;
+  $("sub").textContent=`${offres.length} offre${offres.length>1?"s":""} en cours sur castorama.fr, par rayon.`;
+  draw();
+}).catch(()=>{$("grid").innerHTML=`<p class="empty">Impossible de charger les offres. Rechargez la page.</p>`});
+}
+</script>
+</body>
+</html>

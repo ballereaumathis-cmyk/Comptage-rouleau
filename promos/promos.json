@@ -1,0 +1,105 @@
+{
+ "maj": "2026-12-21",
+ "offres": [
+  {
+   "cartes": "",
+   "debut": "",
+   "detail": "Produits vendus et expédiés par Castorama, jusqu'à épuisement des stocks.",
+   "fin": "",
+   "rayon": "Chauffage",
+   "remise": "−15 %",
+   "titre": "Poêles à granulés Pegaso et Freepoint",
+   "url": "https://www.castorama.fr/"
+  },
+  {
+   "cartes": "C-Casto Max et Casto Pro",
+   "debut": "2026-12-02",
+   "detail": "Remise sur votre projet cuisine.",
+   "fin": "2027-01-05",
+   "rayon": "Cuisine",
+   "remise": "−20 %",
+   "titre": "Projet cuisine",
+   "url": "https://www.castorama.fr/cuisine/cat_id_826.cat"
+  },
+  {
+   "cartes": "",
+   "debut": "",
+   "detail": "15 € offerts en carte cadeau pour l'achat d'un sapin naturel, selon disponibilité en magasin.",
+   "fin": "",
+   "rayon": "Noël",
+   "remise": "15 € offerts",
+   "titre": "Carte cadeau pour un sapin naturel",
+   "url": "https://www.castorama.fr/nos-offres-du-moment/cat_id_5458.cat"
+  },
+  {
+   "cartes": "",
+   "debut": "2026-11-04",
+   "detail": "Une batterie offerte (valeur 39,90 €) pour l'achat d'un outil nu 18V Erbauer, une fois les deux articles au panier.",
+   "fin": "2027-01-05",
+   "rayon": "Outillage",
+   "remise": "Batterie offerte",
+   "titre": "Outils nus 18V Erbauer",
+   "url": "https://www.castorama.fr/bonnes-affaires/nos-meilleures-offres-du-moment/outillage-electroportatif/cat_id_0008295.cat"
+  },
+  {
+   "cartes": "",
+   "debut": "",
+   "detail": "Offre de remboursement sur la perceuse à 149,90 €.",
+   "fin": "2027-01-05",
+   "rayon": "Outillage",
+   "remise": "Remboursement",
+   "titre": "Perceuse à percussion AEG 2x2 Ah 85 Nm",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-outillage/cat_id_0009335.cat"
+  },
+  {
+   "cartes": "",
+   "debut": "",
+   "detail": "Outillage électroportatif Ryobi, dans la limite des stocks.",
+   "fin": "",
+   "rayon": "Outillage",
+   "remise": "Jusqu'à −30 %",
+   "titre": "Déstockage outillage Ryobi",
+   "url": "https://www.castorama.fr/destockage-et-offres-speciales/destockage-massif/cat_id_5021.cat?Marque=Ryobi"
+  },
+  {
+   "cartes": "",
+   "debut": "",
+   "detail": "Sur toutes les portes de placard ARIUS.",
+   "fin": "",
+   "rayon": "Rangement",
+   "remise": "−20 %",
+   "titre": "Portes de placard ARIUS",
+   "url": "https://www.castorama.fr/rangement-dressing/dressing-amenagement-de-placard/porte-de-placard/porte-de-placard-coulissante/cat_id_3891.cat"
+  },
+  {
+   "cartes": "C-Casto Max et Casto Pro",
+   "debut": "2026-12-02",
+   "detail": "Remise immédiate sur les produits du sol signalés.",
+   "fin": "2027-01-05",
+   "rayon": "Sol",
+   "remise": "−15 %",
+   "titre": "Dalles et lames vinyle",
+   "url": "https://www.castorama.fr/carrelage-sol/sol-vinyle-pvc-moquette/cat_id_2707.cat"
+  },
+  {
+   "cartes": "",
+   "debut": "",
+   "detail": "Sélection de produits du sol remisés sur le site.",
+   "fin": "",
+   "rayon": "Sol",
+   "remise": "Exclu web",
+   "titre": "Remises exclusives web sur le sol",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-sol/cat_id_0010461.cat"
+  },
+  {
+   "cartes": "",
+   "debut": "2026-12-18",
+   "detail": "15 € en carte cadeau ou e-carte par tranche de 150 € d'achats sur une même journée.",
+   "fin": "2026-12-21",
+   "rayon": "Tous rayons",
+   "remise": "15 € offerts",
+   "titre": "Carte cadeau par tranche de 150 € d'achats",
+   "url": "https://www.castorama.fr/mentions-legales-promotions"
+  }
+ ]
+}

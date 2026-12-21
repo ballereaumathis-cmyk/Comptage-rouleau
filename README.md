@@ -25,3 +25,9 @@ La recherche automatique de l'article sur castorama.fr ne fonctionne que dans la
 # Catalogue
 
 Dossier `catalogue/` : catalogue salle de bain et sol (références et prix relevés sur castorama.fr le 21/11/2026, promos, devis). Outil non officiel : prix à vérifier en magasin.
+
+# Promos et mise à jour quotidienne
+
+- Dossier `promos/` : offres en cours relevées sur castorama.fr, par rayon (`promos/promos.json`).
+- Chaque matin vers 6 h, une tâche programmée relit les promos et une partie des prix du catalogue (environ une semaine pour tout relire), puis publie ici.
+- Procédure : `maj/CONSIGNES.md`. Outils : `maj/maj.py`. Compte rendu du dernier passage : `maj/rapport.md`.

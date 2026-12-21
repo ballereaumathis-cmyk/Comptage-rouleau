@@ -23,3 +23,4 @@ color-scheme:light dark
 .t-roll{--c1:var(--r1);--c2:var(--r2);--pat:repeating-radial-gradient(circle at 85% 50%,transparent 0 22px,#fff 22px 24px)}
 .t-pal{--c1:var(--m1);--c2:var(--m2);--pat:repeating-linear-gradient(90deg,transparent 0 7px,#000 7px 8px,transparent 8px 19px)}
 .t-cat{--c1:var(--k1);--c2:var(--k2);--pat:repeating-linear-gradient(105deg,transparent 0 46px,#fff 46px 48px,transparent 48px 120px)}
+.t-promo{--c1:var(--t1);--c2:var(--t2);--pat:radial-gradient(circle,#fff 2px,transparent 2.6px) 0 0/30px 30px}
