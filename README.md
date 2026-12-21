@@ -21,3 +21,7 @@ Dossier `fiches-palette/` : page pour créer en quelques secondes une fiche pale
 - Contrôle de la clé du code EAN, articles récents gardés dans le navigateur, PDF généré sur place.
 
 La recherche automatique de l'article sur castorama.fr ne fonctionne que dans la version ouverte depuis claude.ai. Ici, la désignation se tape une fois, puis l'article est retrouvé dans les récents.
+
+# Catalogue
+
+Dossier `catalogue/` : catalogue salle de bain et sol (références et prix relevés sur castorama.fr le 21/11/2026, promos, devis). Outil non officiel : prix à vérifier en magasin.
