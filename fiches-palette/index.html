@@ -19,6 +19,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Gro
 header{max-width:1240px;margin:0 auto;padding:22px 20px 8px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
 h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
 header p{margin:0;color:var(--mute)}
+.back{flex-basis:100%;color:var(--mute);text-decoration:none;font-weight:600;padding:4px 0}
+.back:hover{color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px}
@@ -59,8 +61,9 @@ button.add{border-color:var(--acc);color:var(--acc);font-size:17px;min-height:50
 #lk{margin-top:-8px}
 </style>
 <header>
+  <a class="back" href="../">← Menu</a>
   <h1>Fiches palette</h1>
-  <p>Remplissez, vérifiez l'aperçu, téléchargez le PDF A4 et imprimez. <a href="../">Comptage rouleaux</a></p>
+  <p>Remplissez, vérifiez l'aperçu, téléchargez le PDF A4 et imprimez.</p>
 </header>
 <main>
 <form id="f" autocomplete="off">

@@ -10,7 +10,7 @@ Petit site pour l'inventaire des rouleaux de 2 m et 4 m.
 - Export PDF du stock
 - Copie du récapitulatif
 
-Le comptage des spires par photo ne fonctionne que dans la version ouverte depuis claude.ai.
+Page : `comptage/`. Le comptage des spires par photo ne fonctionne que dans la version ouverte depuis claude.ai.
 
 # Fiches palette
 
