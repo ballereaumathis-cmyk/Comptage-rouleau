@@ -11,3 +11,13 @@ Petit site pour l'inventaire des rouleaux de 2 m et 4 m.
 - Copie du récapitulatif
 
 Le comptage des spires par photo ne fonctionne que dans la version ouverte depuis claude.ai.
+
+# Fiches palette
+
+Dossier `fiches-palette/` : page pour créer en quelques secondes une fiche palette A4 à imprimer (quantité en gros, code-barres EAN-13, poids total).
+
+- **Un article** : fiche A4 paysage.
+- **Plusieurs articles** : lignes compactes en A4 portrait, 7 par page, avec la quantité et le code-barres de chaque article.
+- Contrôle de la clé du code EAN, articles récents gardés dans le navigateur, PDF généré sur place.
+
+La recherche automatique de l'article sur castorama.fr ne fonctionne que dans la version ouverte depuis claude.ai. Ici, la désignation se tape une fois, puis l'article est retrouvé dans les récents.

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiches palette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eee8e0);--panel:light-dark(#fff,#221f1c);--line:light-dark(#c9c4bc,#3a3531);--acc:#c8371e;--mute:light-dark(#5d5850,#a59d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 20px 8px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
+header p{margin:0;color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px}
+label[hidden]{display:none}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+input,select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:light-dark(#fff,#151311);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.qty input{font-size:28px;font-weight:800;text-align:center}
+.steps{display:flex;gap:6px}
+.steps button{flex:1}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-size:18px;min-height:54px}
+button.ghost{border-color:var(--line);font-weight:600}
+.msg{font-size:14px;min-height:1.4em;color:var(--mute)}
+.msg.err{color:var(--acc);font-weight:600}
+.recent{display:flex;flex-wrap:wrap;gap:6px}
+.recent button{font-size:13px;min-height:36px;padding:4px 10px;border:1px solid var(--line);font-weight:600;text-align:left}
+.recent button:hover{border-color:var(--ink)}
+h2{margin:4px 0 0;font-size:15px}
+.eanrow{display:flex;gap:8px;margin-top:-6px}
+.eanrow input{flex:1;font-size:18px;font-weight:700;letter-spacing:1px}
+.msg.ok{color:light-dark(#1d6b35,#7fd39a);font-weight:600}
+.msg a{color:inherit}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.mode button{border:0;border-radius:0;min-height:44px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+button.add{border-color:var(--acc);color:var(--acc);font-size:17px;min-height:50px}
+[hidden]{display:none!important}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lines li{display:grid;grid-template-columns:64px minmax(0,1fr) 40px;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px}
+.lines input{min-height:40px;padding:6px;font-weight:800;text-align:center}
+.lines span{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.lines span b{display:block;font-size:14px}
+.lines button{min-height:40px;padding:0;border:1px solid var(--line);font-size:18px}
+.lines .empty{display:block;border-style:dashed;color:var(--mute);font-size:14px;text-align:center;padding:12px}
+#lk{margin-top:-8px}
+</style>
+<header>
+  <h1>Fiches palette</h1>
+  <p>Remplissez, vérifiez l'aperçu, téléchargez le PDF A4 et imprimez. <a href="../">Comptage rouleaux</a></p>
+</header>
+<main>
+<form id="f" autocomplete="off">
+  <div class="mode" role="group" aria-label="Type de fiche"><button type="button" id="m1" aria-pressed="true">Un article</button><button type="button" id="mN" aria-pressed="false">Plusieurs articles</button></div>
+  <label for="ean">Code EAN <small>13 chiffres, scannez ou tapez</small></label>
+  <div class="eanrow"><input id="ean" inputmode="numeric" maxlength="13" value="3555432149539" aria-label="Code EAN"></div>
+  <div class="msg" id="lk" role="status"></div>
+  <label>Désignation<input id="des" value="Joint spécial terrasse – beige"></label>
+  <div class="row">
+    <label>Marque<input id="brand" value="Parexlanko"></label>
+    <label>Réf. fabricant<input id="ref" value="03290"></label>
+  </div>
+  <div class="row">
+    <label>Conditionnement<input id="pack" value="Sac de 25 kg"></label>
+    <label>Poids unitaire kg<input id="w" inputmode="decimal" value="25"></label>
+  </div>
+  <div class="row qty">
+    <label>Quantité<input id="q" type="number" min="1" step="1" value="10"></label>
+    <label>Unité<select id="u"><option>sacs</option><option>cartons</option><option>pièces</option><option>seaux</option><option>rouleaux</option><option>bidons</option><option>paquets</option><option>colis</option><option>plaques</option><option value="__autre">Autre…</option></select></label>
+  </div>
+  <label id="uoWrap" hidden>Autre unité<input id="uo" placeholder="ex. : big bags, fûts, palettes"></label>
+  <div class="steps" aria-label="Ajuster la quantité">
+    <button type="button" data-d="-10">−10</button><button type="button" data-d="-1">−1</button><button type="button" data-d="1">+1</button><button type="button" data-d="10">+10</button>
+  </div>
+  <label>Date<input id="dt" type="date"></label>
+  <button type="button" class="add" id="add" hidden>Ajouter la ligne</button>
+  <div id="multiBox" hidden>
+    <h2 id="lnTitle">Lignes de la palette</h2>
+    <ol class="lines" id="lines"></ol>
+    <button type="button" class="ghost" id="lnClr">Vider la liste</button>
+  </div>
+  <button class="go" type="submit" id="dl">Télécharger le PDF</button>
+  <div class="msg" id="msg" role="status"></div>
+  <button type="button" class="ghost" id="clr">Nouvel article (vider)</button>
+  <h2>Articles récents</h2>
+  <div class="recent" id="rec"></div>
+</form>
+
+<style>
+.pv{position:sticky;top:12px}
+.sheet{container-type:inline-size;aspect-ratio:297/210;background:#fff;color:#000;border-radius:4px;box-shadow:0 2px 14px rgb(0 0 0/.18);padding:3.4cqw;font-family:Arial,Helvetica,sans-serif}
+.in{border:.27cqw solid #000;height:100%;padding:2.7cqw 2.7cqw 2cqw;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.27cqw solid #000;padding-bottom:1.2cqw;gap:2cqw}
+.hd b{font-size:3.6cqw;letter-spacing:.1cqw}
+.hd span{font-size:2.5cqw;font-weight:700;text-transform:uppercase;overflow-wrap:anywhere;text-align:right}
+.ds{margin-top:1.8cqw;font-size:3.1cqw;font-weight:700;line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
+.pk{font-size:2.5cqw;font-weight:700}
+.mt{font-size:1.8cqw;margin-top:.6cqw}
+.mt span{margin-right:3cqw}
+.bd{flex:1;display:flex;align-items:center;gap:3.4cqw;margin-top:1.4cqw}
+.qb{flex:1.15;border:.4cqw solid #000;text-align:center;padding:1.2cqw 0}
+.qb .l{font-size:2.2cqw;font-weight:700;letter-spacing:.25cqw}
+.qb .n{font-size:17cqw;font-weight:700;line-height:1}
+.qb .un{font-size:3.1cqw;font-weight:700;text-transform:uppercase}
+.sd{flex:1;display:flex;flex-direction:column;align-items:center;gap:2cqw}
+.sd svg{width:100%;max-width:33cqw;height:auto}
+.wt{text-align:center;font-size:1.9cqw}
+.wt b{font-size:3.1cqw;display:block}
+.ft{border-top:.2cqw solid #000;padding-top:1cqw;font-size:1.8cqw}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.msheet{container-type:inline-size;aspect-ratio:210/297;max-width:620px;margin:0 auto;background:#fff;color:#000;border-radius:4px;box-shadow:0 2px 14px rgb(0 0 0/.18);padding:4.8cqw;font-family:Arial,Helvetica,sans-serif}
+.min{border:.4cqw solid #000;height:100%;padding:2cqw 2.5cqw;display:flex;flex-direction:column}
+.mhd{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;border-bottom:.4cqw solid #000;padding-bottom:1.2cqw}
+.mhd b{font-size:4.2cqw}.mhd span{font-size:3cqw;font-weight:700}
+#mRows{flex:1}
+.mr{display:grid;grid-template-columns:23cqw minmax(0,1fr) 34cqw;gap:2.5cqw;align-items:center;height:17.9cqw;border-bottom:.25cqw solid #000}
+.mq{border:.5cqw solid #000;text-align:center;padding:.6cqw 0}
+.mq b{display:block;font-size:10cqw;line-height:1}.mq small{font-size:2.6cqw;font-weight:700;text-transform:uppercase}
+.mt2{font-size:2.6cqw;line-height:1.25}.mt2 b{display:block;font-size:2.7cqw;text-transform:uppercase;max-height:7.6cqw;overflow:hidden}
+.mr svg{width:100%;height:auto}
+.mft{border-top:.25cqw solid #000;padding-top:1cqw;font-size:2.6cqw;font-weight:700;margin-top:auto}
+</style>
+<section class="pv" aria-label="Aperçu de la fiche">
+  <div class="sheet" id="sheet1"><div class="in">
+    <div class="hd"><b>FICHE PALETTE</b><span id="pBrand"></span></div>
+    <div class="ds" id="pDes"></div>
+    <div class="pk" id="pPack"></div>
+    <div class="mt"><span id="pRef"></span><span id="pEan"></span></div>
+    <div class="bd">
+      <div class="qb"><div class="l">QUANTITÉ SUR PALETTE</div><div class="n" id="pQ"></div><div class="un" id="pU"></div></div>
+      <div class="sd"><div id="pBc" style="width:100%;display:flex;justify-content:center"></div><div class="wt" id="pW"></div></div>
+    </div>
+    <div class="ft" id="pDt"></div>
+  </div></div>
+  <div class="msheet" id="msheet" hidden><div class="min">
+    <div class="mhd"><b>FICHE PALETTE · MULTI-ARTICLES</b><span id="mDt"></span></div>
+    <div id="mRows"></div>
+    <div class="mft" id="mFt"></div>
+  </div></div>
+  <p class="note"><span id="pvNote">Aperçu à l'échelle de la page A4 paysage.</span> Les articles récents restent dans ce navigateur.</p>
+</section>
+</main>
+
+<script src="../lib/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+const G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
+const R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
+const P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+const chk=s=>(10-[...s.slice(0,12)].reduce((a,c,i)=>a+(+c)*(i%2?3:1),0)%10)%10;
+function bits(code){
+  if(!/^\d{13}$/.test(code)||chk(code)!==+code[12])return null;
+  const d=[...code].map(Number),p=P[d[0]];
+  let b="101";for(let i=0;i<6;i++)b+=(p[i]==="L"?L:G)[d[i+1]];
+  b+="01010";for(let i=7;i<13;i++)b+=R[d[i]];return b+"101";
+}
+const guard=i=>i<3||(i>=45&&i<50)||i>=92;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function svg(code,b){
+  const m=2,x0=22;let r="";
+  for(let i=0;i<95;i++)if(b[i]==="1")r+=`<rect x="${x0+i*m}" y="0" width="${m}" height="${guard(i)?70:62}"/>`;
+  const t=(s,x,a)=>`<text x="${x}" y="80" font-size="16" font-family="monospace" text-anchor="${a||"middle"}">${s}</text>`;
+  return `<svg viewBox="0 0 226 84" role="img" aria-label="Code-barres ${code}">${r}${t(code[0],x0-5,"end")}${t(code.slice(1,7),x0+48)}${t(code.slice(7),x0+142)}</svg>`;
+}
+const num=v=>parseFloat(String(v).replace(",","."));
+const fmt=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:2}).replace(/[\u202f\u00a0]/g," ");
+const frDate=v=>{if(!v)return"";const[y,m,d]=v.split("-");return `${d}/${m}/${y}`};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function val(){
+  return{ean:$("ean").value.replace(/\D/g,""),des:$("des").value.trim(),brand:$("brand").value.trim(),ref:$("ref").value.trim(),pack:$("pack").value.trim(),w:num($("w").value),q:Math.max(0,parseInt($("q").value,10)||0),u:$("u").value==="__autre"?($("uo").value.trim()||"unités"):$("u").value,dt:$("dt").value};
+}
+function eanMsg(e){
+  if(!e)return"";
+  if(e.length<13)return e.length===12?`Il manque la clé : le code complet serait ${e}${chk(e+"0")}.`:"Le code EAN doit faire 13 chiffres.";
+  return bits(e)?"":"Clé de contrôle incorrecte : vérifiez le code EAN.";
+}
+function setU(u){
+  const sel=$("u"),known=[...sel.options].some(o=>o.value===u&&u!=="__autre");
+  if(!u)return;
+  if(known){sel.value=u;$("uo").value=""}else{sel.value="__autre";$("uo").value=u}
+  $("uoWrap").hidden=sel.value!=="__autre";
+}
+function draw(){
+  $("uoWrap").hidden=$("u").value!=="__autre";
+  const v=val(),b=bits(v.ean);
+  $("pBrand").textContent=v.brand;
+  $("pDes").textContent=v.des||"Désignation";
+  $("pPack").textContent=v.pack;
+  $("pRef").textContent=v.ref?`Réf. fabricant : ${v.ref}`:"";
+  $("pEan").textContent=v.ean?`EAN : ${v.ean}`:"";
+  $("pQ").textContent=v.q||"–";
+  $("pU").textContent=v.u;
+  $("pBc").innerHTML=b?svg(v.ean,b):"";
+  $("pW").innerHTML=v.w>0&&v.q?`Poids total produit<b>${esc(fmt(v.w*v.q))} kg</b>(${v.q} × ${esc(fmt(v.w))} kg)`:"";
+  $("pDt").textContent=v.dt?`Date : ${frDate(v.dt)}`:"";
+  const m=eanMsg(v.ean);$("msg").textContent=m;$("msg").className="msg"+(m?" err":"");
+  if(typeof lines!=="undefined"){drawMulti();$("dl").textContent=multi?`Télécharger le PDF (${lines.length} ligne${lines.length>1?"s":""})`:"Télécharger le PDF"}
+}
+function pdf(v){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const T=(s,x,y,size,style,align)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);doc.text(String(s),x,y,{align:align||"left"})};
+  doc.setLineWidth(.8);doc.rect(10,10,277,190);
+  T("FICHE PALETTE",18,27,26,"bold");
+  if(v.brand)T(v.brand.toUpperCase(),279,27,17,"bold","right");
+  doc.line(18,32,279,32);
+  doc.setFont("helvetica","bold");let fs=22,lines;
+  do{doc.setFontSize(fs);lines=doc.splitTextToSize((v.des||"").toUpperCase(),261);fs--}while(lines.length>2&&fs>14);
+  lines=lines.slice(0,2);doc.text(lines,18,44);
+  let y=44+lines.length*(fs+1)*.42;
+  if(v.pack){T(v.pack,18,y+1,17,"bold");y+=8}
+  const meta=[v.ref&&`Réf. fabricant : ${v.ref}`,v.ean&&`EAN : ${v.ean}`].filter(Boolean).join("      ");
+  if(meta)T(meta,18,y+2,13);
+  const top=Math.max(y+10,82),bh=178-top;
+  doc.setLineWidth(1.2);doc.rect(18,top,142,bh);
+  T("QUANTITÉ SUR PALETTE",89,top+11,16,"bold","center");
+  const qs=String(v.q),qf=qs.length>3?90:120;
+  T(qs,89,top+bh/2+qf*.13,qf,"bold","center");
+  T(v.u.toUpperCase(),89,top+bh-7,22,"bold","center");
+  const b=bits(v.ean),cx=224;
+  if(b){
+    const mw=.9,x0=cx-95*mw/2,by=top+2;doc.setFillColor(0,0,0);
+    for(let i=0;i<95;i++)if(b[i]==="1")doc.rect(x0+i*mw,by,mw,guard(i)?36:32,"F");
+    doc.setFont("courier","normal");doc.setFontSize(15);
+    doc.text(v.ean[0],x0-2,by+42,{align:"right"});
+    doc.text(v.ean.slice(1,7),x0+24*mw,by+42,{align:"center"});
+    doc.text(v.ean.slice(7),x0+71*mw,by+42,{align:"center"});
+  }
+  if(v.w>0&&v.q){
+    const wy=b?top+58:top+bh/2-8;
+    T("Poids total produit",cx,wy,14,"normal","center");
+    T(`${fmt(v.w*v.q)} kg`,cx,wy+10,24,"bold","center");
+    T(`(${v.q} × ${fmt(v.w)} kg)`,cx,wy+17,11,"normal","center");
+  }
+  doc.setLineWidth(.6);doc.line(18,184,279,184);
+  if(v.dt){T("Date : ",18,193,13);T(frDate(v.dt),18+doc.getTextWidth("Date : ")+.5,193,13,"bold")}
+  return doc;
+}
+/* ---- Mode plusieurs articles ---- */
+const LK="fichesPalette.lines",MK="fichesPalette.mode",PER=7;
+let lines=[],multi=false;
+try{lines=JSON.parse(localStorage.getItem(LK))||[];multi=localStorage.getItem(MK)==="N"}catch(e){}
+const saveLines=()=>{try{localStorage.setItem(LK,JSON.stringify(lines))}catch(e){}};
+function setMode(n){
+  multi=n;try{localStorage.setItem(MK,n?"N":"1")}catch(e){}
+  $("m1").setAttribute("aria-pressed",!n);$("mN").setAttribute("aria-pressed",n);
+  $("add").hidden=!n;$("multiBox").hidden=!n;$("sheet1").hidden=n;$("msheet").hidden=!n;
+  $("pvNote").textContent=n?"Aperçu de la première page A4 portrait (7 lignes par page).":"Aperçu à l'échelle de la page A4 paysage.";
+  draw();
+}
+function showLines(){
+  const t=$("lines");
+  t.innerHTML=lines.length?lines.map((l,i)=>`<li><input type="number" min="1" value="${l.q}" data-i="${i}" aria-label="Quantité ligne ${i+1}"><span><b>${esc(l.des||l.ean)}</b>${esc(l.ean)} · ${esc(l.u)}</span><button type="button" data-x="${i}" aria-label="Supprimer la ligne ${i+1}">×</button></li>`).join(""):`<li class="empty">Scannez un article, réglez la quantité, puis « Ajouter la ligne ».</li>`;
+  $("lnTitle").textContent=`Lignes de la palette (${lines.length})`;
+}
+function drawMulti(){
+  const dt=$("dt").value;
+  $("mDt").textContent=dt?frDate(dt):"";
+  $("mRows").innerHTML=lines.slice(0,PER).map(l=>{const b=bits(l.ean);return `<div class="mr"><div class="mq"><b>${esc(l.q)}</b><small>${esc(l.u)}</small></div><div class="mt2"><b>${esc(l.des)}</b>${esc([l.brand,l.pack].filter(Boolean).join(" · "))}<br><strong style="font-size:3.2cqw">EAN ${esc(l.ean)}</strong></div><div>${b?svg(l.ean,b):""}</div></div>`}).join("")||`<div class="mr"><div class="mt2" style="grid-column:1/-1;text-align:center">Aucune ligne pour l'instant</div></div>`;
+  const pages=Math.max(1,Math.ceil(lines.length/PER));
+  $("mFt").textContent=`${lines.length} article${lines.length>1?"s":""}`+(pages>1?` · ${pages} pages`:"")+totW(lines);
+}
+function totW(ls){
+  if(!ls.length||ls.some(l=>!(l.w>0)))return"";
+  return ` · Poids total : ${fmt(ls.reduce((a,l)=>a+l.w*l.q,0))} kg`;
+}
+function pdfMulti(ls,dt){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+  const T=(s,x,y,size,style,align)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);doc.text(String(s),x,y,{align:align||"left"})};
+  const pages=Math.ceil(ls.length/PER),RH=34;
+  for(let pg=0;pg<pages;pg++){
+    if(pg)doc.addPage();
+    doc.setLineWidth(.8);doc.rect(10,10,190,277);
+    T("FICHE PALETTE · MULTI-ARTICLES",15,22,18,"bold");
+    if(dt)T(frDate(dt),195,22,14,"bold","right");
+    doc.line(15,26,195,26);
+    ls.slice(pg*PER,pg*PER+PER).forEach((l,i)=>{
+      const y=28+i*RH;
+      doc.setLineWidth(1);doc.rect(15,y+3,40,RH-6);
+      const qs=String(l.q);T(qs,35,y+19,qs.length>3?28:40,"bold","center");
+      T(l.u.toUpperCase(),35,y+RH-6,10,"bold","center");
+      doc.setFont("helvetica","bold");doc.setFontSize(11);
+      const dl=doc.splitTextToSize((l.des||"").toUpperCase(),68).slice(0,2);doc.text(dl,60,y+10);
+      let ty=y+10+dl.length*4.6;
+      const sub=[l.brand,l.pack].filter(Boolean).join(" · ");
+      if(sub){T(doc.splitTextToSize(sub,68)[0],60,ty,9.5);ty+=4.6}
+      T(`EAN ${l.ean}`,60,ty+1,12,"bold");
+      const b=bits(l.ean);
+      if(b){
+        const mw=.66,x0=131,by=y+3;doc.setFillColor(0,0,0);
+        for(let k=0;k<95;k++)if(b[k]==="1")doc.rect(x0+k*mw,by,mw,guard(k)?22:20,"F");
+        doc.setFont("courier","bold");doc.setFontSize(12);
+        doc.text(l.ean[0],x0-1.5,by+27,{align:"right"});
+        doc.text(l.ean.slice(1,7),x0+24*mw,by+27,{align:"center"});
+        doc.text(l.ean.slice(7),x0+71*mw,by+27,{align:"center"});
+      }
+      doc.setLineWidth(.3);doc.line(15,y+RH,195,y+RH);
+    });
+    doc.setLineWidth(.6);doc.line(15,276,195,276);
+    T(`${ls.length} article${ls.length>1?"s":""}${totW(ls)}`,15,283,11,"bold");
+    if(pages>1)T(`Page ${pg+1}/${pages}`,195,283,11,"normal","right");
+  }
+  return doc;
+}
+const KEY="fichesPalette.recent";
+let recent=[];try{recent=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+if(!recent.length)recent=[{ean:"3555432149539",des:"Joint spécial terrasse – beige",brand:"Parexlanko",ref:"03290",pack:"Sac de 25 kg",w:"25",u:"sacs",q:"10"}];
+function showRecent(){
+  $("rec").innerHTML=recent.map((r,i)=>`<button type="button" data-i="${i}">${esc(r.des||r.ean)}<br><small>${esc(r.ean)} · ${esc(r.q)} ${esc(r.u)}</small></button>`).join("");
+}
+function remember(v){
+  const r={ean:v.ean,des:v.des,brand:v.brand,ref:v.ref,pack:v.pack,w:$("w").value,u:v.u,q:String(v.q)};
+  recent=[r,...recent.filter(x=>x.ean!==r.ean||x.des!==r.des)].slice(0,12);
+  try{localStorage.setItem(KEY,JSON.stringify(recent))}catch(e){}
+  showRecent();
+}
+$("rec").addEventListener("click",e=>{
+  const bt=e.target.closest("button");if(!bt)return;const r=recent[+bt.dataset.i];
+  for(const k of["ean","des","brand","ref","pack","w","q"])$(k).value=r[k]??"";setU(r.u);
+  draw();$("q").focus();$("q").select();
+});
+document.querySelector(".steps").addEventListener("click",e=>{
+  const bt=e.target.closest("button");if(!bt)return;
+  $("q").value=Math.max(1,(parseInt($("q").value,10)||0)+ +bt.dataset.d);draw();
+});
+$("clr").addEventListener("click",()=>{lastAuto="";lk.textContent="";for(const k of["ean","des","brand","ref","pack","w"])$(k).value="";$("q").value=1;draw();$("ean").focus()});
+$("f").addEventListener("input",draw);
+let dlns;
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();const v=val(),msg=$("msg");
+  if(multi){
+    if(!lines.length){msg.textContent="Ajoutez au moins une ligne.";msg.className="msg err";return}
+    if(!window.jspdf){msg.textContent="Le générateur PDF n'a pas pu se charger. Rechargez la page.";msg.className="msg err";return}
+    return save(pdfMulti(lines,v.dt).output("blob"),`Fiche palette multi ${lines.length} articles ${frDate(v.dt).replace(/\//g,"-")}.pdf`,"portrait");
+  }
+  if(!v.des||!v.q){msg.textContent="Indiquez au moins la désignation et la quantité.";msg.className="msg err";return}
+  if(!window.jspdf){msg.textContent="Le générateur PDF n'a pas pu se charger. Rechargez la page.";msg.className="msg err";return}
+  remember(v);
+  save(pdf(v).output("blob"),`Fiche palette ${v.ean||v.des.slice(0,30)} ${v.q} ${v.u}.pdf`,"paysage");
+});
+async function save(blob,name,orient){
+  const msg=$("msg");name=name.replace(/[^\p{L}\p{N} ._-]/gu,"");
+  try{
+    dlns=dlns||await window.claude?.use?.("downloads");
+    if(dlns){await dlns.save({filename:name,data:blob});msg.textContent=`PDF téléchargé : ouvrez-le et imprimez en A4 ${orient}.`;msg.className="msg";return}
+  }catch(err){
+    if(err&&err.code==="declined"){msg.textContent="Téléchargement annulé.";msg.className="msg";return}
+  }
+  try{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);msg.textContent="PDF généré.";msg.className="msg"}
+  catch(err){msg.textContent="Le téléchargement n'est pas possible dans cette vue. Ouvrez la page dans un navigateur.";msg.className="msg err"}
+}
+$("m1").addEventListener("click",()=>setMode(false));
+$("mN").addEventListener("click",()=>setMode(true));
+$("add").addEventListener("click",()=>{
+  const v=val(),msg=$("msg");
+  if(!bits(v.ean)){msg.textContent="Il faut un code EAN valide pour ajouter la ligne.";msg.className="msg err";$("ean").focus();return}
+  if(!v.q){msg.textContent="Indiquez la quantité.";msg.className="msg err";$("q").focus();return}
+  lines.push({ean:v.ean,des:v.des,brand:v.brand,pack:v.pack,w:v.w>0?v.w:0,q:v.q,u:v.u});
+  saveLines();remember(v);showLines();
+  lastAuto="";setLk("");for(const k of["ean","des","brand","ref","pack","w"])$(k).value="";$("q").value=1;
+  msg.textContent=`Ligne ${lines.length} ajoutée. Scannez l'article suivant.`;msg.className="msg ok";
+  draw();$("msg").textContent=`Ligne ${lines.length} ajoutée. Scannez l'article suivant.`;$("msg").className="msg ok";$("ean").focus();
+});
+$("lines").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;lines[+i].q=Math.max(1,parseInt(e.target.value,10)||1);saveLines();drawMulti();draw()});
+$("lines").addEventListener("click",e=>{const x=e.target.closest("button")?.dataset.x;if(x==null)return;lines.splice(+x,1);saveLines();showLines();draw()});
+$("lnClr").addEventListener("click",()=>{if(!lines.length)return;lines=[];saveLines();showLines();draw()});
+/* Recherche de l'article sur castorama.fr via le connecteur Firecrawl du visiteur */
+const CK="fichesPalette.cache";
+let cache={};try{cache=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+for(const k in cache)if(/indisponible|maintenance/i.test(cache[k]?.name||""))delete cache[k];
+recent=recent.filter(r=>!/temporairement indisponible|site en maintenance/i.test(r.des||""));showRecent();
+const lk=$("lk"),setLk=(t,c)=>{lk.textContent=t;lk.className="msg"+(c?" "+c:"")};
+function pay(res){
+  let p=res?.payload;
+  if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}
+  if(p&&typeof p==="object")return p;
+  const t=(res?.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n");
+  try{return JSON.parse(t)}catch(e){return t||p||""}
+}
+function fill(info){
+  $("des").value=info.name||"";
+  $("brand").value=info.brand||"";
+  $("ref").value=info.ref||"";
+  $("pack").value=info.pack||"";
+  $("w").value=info.w||"";
+  if(info.u)setU(info.u);
+  draw();
+}
+function parseInfo(ean,title,md,url){
+  const spec=k=>{const m=md.match(new RegExp("\\|\\s*"+k+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|","i"));return m?m[1].trim():""};
+  let name=(title||md.match(/^#\s+(.+)$/m)?.[1]||"").replace(/\s*\|\s*Castorama.*$/i,"").trim();
+  const brand=spec("Marque");
+  let wStr=spec("Poids net \\(kg\\)")||spec("Poids net")||"";
+  let w=num(wStr);
+  const nm=name.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|l|L|ml|m²|m)\b/);
+  if(!(w>0)&&nm&&/kg/i.test(nm[2]))w=num(nm[1]);
+  if(!(w>0)&&nm&&nm[2]==="g")w=num(nm[1])/1000;
+  const size=nm?`${nm[1]} ${nm[2]}`:(w>0?`${fmt(w)} kg`:"");
+  const kinds=[["sac","Sac","sacs"],["seau","Seau","seaux"],["bidon","Bidon","bidons"],["rouleau","Rouleau","rouleaux"],["carton","Carton","cartons"],["paquet","Paquet","paquets"],["plaque","Plaque","plaques"]];
+  const kind=kinds.find(([k])=>new RegExp("\\b"+k+"s?\\b","i").test(name));
+  const pack=kind?(size?`${kind[1]} de ${size}`:kind[1]):size;
+  return{ean,name,brand,ref:"",pack,w:w>0?fmt(w).replace(/\s/g,""):"",u:kind?.[2]||"",url};
+}
+let mcpNs,busy=false;
+const clearArt=()=>{for(const k of["des","brand","ref","pack","w"])$(k).value="";draw()};
+async function lookup(){
+  const ean=$("ean").value.replace(/\D/g,"");
+  /* Version publique : pas de recherche en ligne, seulement les articles déjà saisis */
+  {const r=recent.find(x=>x.ean===ean);if(r){for(const k of["des","brand","ref","pack","w"])$(k).value=r[k]??"";setU(r.u);draw();setLk("Article retrouvé dans vos articles récents.","ok");$("q").focus();$("q").select()}else setLk("");return}
+  if(!bits(ean)){setLk(eanMsg(ean)||"Tapez un code EAN de 13 chiffres.","err");return}
+  if(busy)return;
+  const r=recent.find(x=>x.ean===ean);
+  if(r){for(const k of["des","brand","ref","pack","w"])$(k).value=r[k]??"";setU(r.u);draw();setLk("Article retrouvé dans vos articles récents.","ok");$("q").focus();$("q").select();return}
+  if(cache[ean]){fill(cache[ean]);setLk(`Trouvé : ${cache[ean].name}`,"ok");$("q").focus();$("q").select();return}
+  busy=true;$("look").disabled=true;setLk("Recherche sur castorama.fr…");
+  try{
+    mcpNs=mcpNs||await window.claude?.use?.("mcp");
+    if(!mcpNs){clearArt();setLk("Recherche indisponible ici : il faut ouvrir la page dans Claude avec le connecteur Firecrawl. Remplissez la fiche à la main.","err");return}
+    const obj="Retrouver un article Castorama à partir de son code EAN pour imprimer une fiche palette";
+    const s=pay(await mcpNs.callTool("Firecrawl","firecrawl_search",{query:ean,objective:obj,includeDomains:["castorama.fr"],lane:"instant",limit:5,domainTools:false}));
+    const web=(s?.data?.web||s?.web||[]);
+    const hit=web.find(x=>typeof x.url==="string"&&x.url.startsWith("https://www.castorama.fr/")&&x.url.includes(ean))||web.find(x=>typeof x.url==="string"&&x.url.startsWith("https://www.castorama.fr/")&&/_CAFR\.prd/.test(x.url));
+    if(!hit){clearArt();setLk("Article introuvable sur castorama.fr. Remplissez la désignation à la main.","err");return}
+    let md=String(hit.description||"");
+    setLk("Article trouvé, lecture de la fiche…");
+    try{
+      const p=pay(await mcpNs.callTool("Firecrawl","firecrawl_scrape",{url:hit.url,objective:obj,formats:["markdown"],onlyMainContent:true}));
+      const body=typeof p==="string"?p:(p?.markdown||p?.data?.markdown||"");
+      const st=p?.metadata?.statusCode??p?.data?.metadata?.statusCode;
+      const blocked=(st&&st!==200)||/temporairement indisponible|site en maintenance/i.test(body);
+      if(!blocked)md=body+"\n"+md;
+    }catch(e){}
+    const info=parseInfo(ean,hit.title,md,hit.url);
+    if(/indisponible|maintenance/i.test(info.name))info.name=String(hit.title||"").replace(/\s*\|\s*Castorama.*$/i,"").trim();
+    if(!info.name){clearArt();setLk("Fiche trouvée mais illisible. Remplissez la désignation à la main.","err");return}
+    cache[ean]=info;try{localStorage.setItem(CK,JSON.stringify(cache))}catch(e){}
+    fill(info);
+    lk.className="msg ok";lk.textContent="Trouvé sur castorama.fr : "+info.name+" ";
+    const a=document.createElement("a");a.href=info.url;a.textContent="voir la fiche";lk.append(a);
+    $("q").focus();$("q").select();
+  }catch(err){
+    clearArt();const c=err?.code||"";
+    setLk(c==="server_not_connected"||c==="not_granted"?"Le connecteur Firecrawl n'est pas connecté pour vous : remplissez la fiche à la main.":"La recherche a échoué. Réessayez, ou remplissez la fiche à la main.","err");
+  }finally{busy=false;$("look").disabled=false}
+}
+
+$("ean").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookup()}});
+let lastAuto="";
+$("ean").addEventListener("input",()=>{const e=$("ean").value.replace(/\D/g,"");if(e.length===13&&e!==lastAuto&&bits(e)){lastAuto=e;lookup()}});
+$("dt").value=today();
+showRecent();showLines();setMode(multi);
+}
+</script>
+</body>
+</html>
