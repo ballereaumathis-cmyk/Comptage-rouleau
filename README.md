@@ -28,6 +28,7 @@ Dossier `catalogue/` : catalogue salle de bain et sol (références et prix rele
 
 # Promos et mise à jour quotidienne
 
-- Dossier `promos/` : offres en cours relevées sur castorama.fr, par rayon (`promos/promos.json`).
-- Chaque matin vers 6 h, une tâche programmée relit les promos et une partie des prix du catalogue (environ une semaine pour tout relire), puis publie ici.
-- Procédure : `maj/CONSIGNES.md`. Outils : `maj/maj.py`. Compte rendu du dernier passage : `maj/rapport.md`.
+- Dossier `promos/` : offres en cours, par rayon (`promos/promos.json`).
+- Le catalogue est une copie du dépôt Mproject, dont les prix et les offres sont vérifiés chaque matin à 6 h 47.
+- Vers 7 h 15, une tâche programmée recopie ce catalogue, reprend ses offres dans la page Promos et ajoute celles des autres rayons, puis publie ici.
+- Procédure : `maj/CONSIGNES.md`. Outil : `maj/maj.py`.

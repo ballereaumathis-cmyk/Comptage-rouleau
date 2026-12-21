@@ -38,7 +38,9 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
 .tg{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
 .tg.cd{background:var(--yl);color:#0f1b3f}
 .tg.urg{background:var(--t1);color:#fff}
-.card a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue);font-weight:700;text-decoration:none}
+details{font-size:14px;color:var(--mut)}details summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}details p{font-size:14px}
+.lk{margin-top:auto;display:flex;flex-wrap:wrap;gap:0 18px}
+.card a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue);font-weight:700;text-decoration:none}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 16px;background:var(--card);border-radius:20px}
 </style>
 <main>
@@ -68,7 +70,8 @@ function dates(o){
 }
 function card(o){
   const url=/^https:\/\/www\.castorama\.fr\//.test(o.url||"")?o.url:"";
-  return `<article class="card"><span class="rz">${esc(o.rayon)}</span>${o.remise?`<div class="big">${esc(o.remise)}</div>`:""}<h2>${esc(o.titre)}</h2>${o.detail?`<p>${esc(o.detail)}</p>`:""}<div class="tags">${o.cartes?`<span class="tg cd">Cartes ${esc(o.cartes)}</span>`:""}${dates(o)}</div>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Voir sur castorama.fr →</a>`:""}</article>`;
+  const lien=/^\.\.\/catalogue\/#[a-z-]+$/.test(o.lien||"")?o.lien:"";
+  return `<article class="card"><span class="rz">${esc(o.rayon)}</span>${o.remise?`<div class="big">${esc(o.remise)}</div>`:""}<h2>${esc(o.titre)}</h2>${o.detail?`<p>${esc(o.detail)}</p>`:""}<div class="tags">${o.cartes?`<span class="tg cd">Cartes ${esc(o.cartes)}</span>`:""}${dates(o)}</div>${o.conditions?`<details><summary>Conditions</summary><p>${esc(o.conditions)}</p></details>`:""}<div class="lk">${lien?`<a href="${esc(lien)}">${esc(o.lien_texte||"Voir dans le catalogue")} →</a>`:""}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Voir sur castorama.fr →</a>`:""}</div></article>`;
 }
 function draw(){
   const rs={};offres.forEach(o=>rs[o.rayon]=(rs[o.rayon]||0)+1);
