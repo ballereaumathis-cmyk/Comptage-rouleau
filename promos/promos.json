@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-21",
+ "maj": "2026-12-22",
  "offres": [
   {
    "source": "releve",
@@ -254,20 +254,6 @@
    "lien_texte": "Voir le sol souple"
   },
   {
-   "source": "catalogue",
-   "rayon": "Tous rayons",
-   "remise": "15 €",
-   "titre": "Carte cadeau : 15 € offerts tous les 150 € d’achats",
-   "detail": "Exclusivité cartes : 15 € offerts en carte cadeau ou e-carte par tranche de 150 € d’achats sur une même journée, en magasin et sur castorama.fr.",
-   "conditions": "Offre réservée aux détenteurs d’une carte C-Casto, C-Casto Max ou Casto Pro. Hors Marketplace, frais de port, services et cartes cadeaux. Non cumulable avec l’offre sapin ni avec les offres fidélité en cours. Voir conditions en magasin et sur castorama.fr.",
-   "cartes": "C-Casto · C-Casto Max · Casto Pro",
-   "debut": "2026-12-18",
-   "fin": "2026-12-21",
-   "url": "",
-   "lien": "",
-   "lien_texte": ""
-  },
-  {
    "source": "releve",
    "rayon": "Électricité",
    "remise": "−20 %",
@@ -282,5 +268,5 @@
    "lien_texte": ""
   }
  ],
- "maj_catalogue": "2026-12-21"
+ "maj_catalogue": "2026-12-22"
 }
