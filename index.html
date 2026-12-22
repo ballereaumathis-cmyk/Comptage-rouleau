@@ -3,69 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Outils rayon</title>
+<title>M Project</title>
+<meta name="description" content="Les outils du vendeur en rayon : calculs, fiches palette, prix et promos du jour.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230f1b3f'/%3E%3Cpath d='M13 34V15l11 11 11-11v19' fill='none' stroke='%23ffd23f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="outils.css">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);overflow-x:hidden}
-.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.home{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:520px;padding-top:env(safe-area-inset-top,0px)}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
-.brand{background:var(--yl);color:#0f1b3f;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
-.hd small{color:var(--mut);font-size:13px}
-.stack{flex:1;min-height:0;display:flex;flex-direction:column;--cut:clamp(26px,6vh,60px)}
-.tile{position:relative;flex:1 1 0;min-height:0;margin-top:calc(6px - var(--cut));display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--on);overflow:hidden;
- padding:calc(var(--cut)*.55) max(22px,env(safe-area-inset-right,0px)) calc(var(--cut)*.4) max(22px,env(safe-area-inset-left,0px));
- background:linear-gradient(120deg,var(--c1),var(--c2));clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);-webkit-tap-highlight-color:transparent}
-.tile:first-child{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
-.tile:last-child{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
-.tile:nth-child(even){flex-direction:row-reverse;text-align:right}
-.tile::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background:var(--pat)}
-.tile:focus-visible{outline:4px solid var(--yl);outline-offset:-8px}
-.tx{position:relative;z-index:1;max-width:64%}
-.tx h2{margin:0;font:800 clamp(30px,8.8vw,70px)/.95 var(--disp);letter-spacing:-.025em;text-wrap:balance}
-.tx p{margin:10px 0 0;font-size:clamp(12.5px,3.2vw,16px);opacity:.92}
-.art{position:relative;z-index:1;flex:none;width:clamp(92px,30vw,190px);aspect-ratio:1;transition:transform .2s}
-.art svg{width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-.tile:active .art{transform:scale(.94)}
-.tile{animation:tin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
-@keyframes tin{from{opacity:0;transform:translateY(40px)}}
+:root{--home:#ffffff;--sep:#e3e8f3;--chev:#9aa5c4;--hov:#f5f7fc;
+ --i-roll:#0e8a90;--b-roll:#e3f3f3;--i-pal:#a8641c;--b-pal:#f8ecdd;--i-cat:#2a54b8;--b-cat:#e6ecf9;--i-pro:#c23f2c;--b-pro:#fbe6e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--home:var(--bg);--sep:#27325e;--chev:#6f7ba3;--hov:#141c38;
+ --i-roll:#5cc9ce;--b-roll:#123236;--i-pal:#e8a95c;--b-pal:#3a2a16;--i-cat:#86a8ff;--b-cat:#1a2550;--i-pro:#ff8a78;--b-pro:#3d1b17}}
+body{margin:0;background:var(--home);color:var(--ink);font:16px/1.45 var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.home{min-height:100dvh;display:flex;flex-direction:column;
+ padding:max(56px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+.intro{flex:1;display:flex;flex-direction:column;gap:6px;padding-bottom:28px}
+.logo{width:52px;height:52px;margin-bottom:12px}
+h1{margin:0;font:800 36px/1 var(--disp);letter-spacing:-.02em}
+.tag{margin:0;font-size:15px;line-height:1.4;color:var(--mut);max-width:330px}
+.maj{margin:0 0 12px;font-size:13px;color:var(--mut)}
+.maj:empty{display:none}
+nav{display:flex;flex-direction:column;border-top:1px solid var(--sep)}
+.row{display:flex;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--sep);-webkit-tap-highlight-color:transparent}
+.row:focus-visible{outline:3px solid var(--yl);outline-offset:2px;border-radius:8px}
+.ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:30px;height:30px;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1;display:flex;flex-direction:column;gap:2px}
+.txt b{font-size:18px;font-weight:700}
+.txt span{font-size:14px;color:var(--mut)}
+.chev{flex:none;width:20px;height:20px;fill:none;stroke:var(--chev);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.row:active .chev{transform:translateX(3px)}
+.roll .ic{background:var(--b-roll)}.roll svg{stroke:var(--i-roll)}
+.pal .ic{background:var(--b-pal)}.pal svg{stroke:var(--i-pal)}
+.cat .ic{background:var(--b-cat)}.cat svg{stroke:var(--i-cat)}
+.pro .ic{background:var(--b-pro)}.pro svg{stroke:var(--i-pro)}
+.row .chev{stroke:var(--chev)}
 @media (min-width:880px){
- .stack{flex-direction:row;--cutx:clamp(40px,7vw,110px)}
- .tile,.tile:nth-child(even){flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;margin-top:0;margin-left:calc(6px - var(--cutx));
-  padding:max(28px,5vh) calc(var(--cutx) + 8px);clip-path:polygon(var(--cutx) 0,100% 0,calc(100% - var(--cutx)) 100%,0 100%)}
- .tile:first-child{margin-left:0;padding-left:max(28px,env(safe-area-inset-left,0px));clip-path:polygon(0 0,100% 0,calc(100% - var(--cutx)) 100%,0 100%)}
- .tile:last-child{clip-path:polygon(var(--cutx) 0,100% 0,100% 100%,0 100%)}
- .tx{max-width:100%}
- .tx h2{font-size:clamp(28px,3.6vw,54px)}
- .art{width:clamp(110px,15vw,210px);align-self:flex-end}
+ .home{justify-content:center;align-items:center;padding:64px 32px}
+ .wrap{width:100%;max-width:1080px;display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+ .intro{flex:1 1 300px;padding:0;gap:12px}
+ .logo{width:72px;height:72px;margin-bottom:16px}
+ h1{font-size:56px}
+ .tag{font-size:17px;line-height:1.45}
+ .side{flex:999 1 520px}
+ .maj{display:none}
+ .intro .maj2{display:block}
+ .row{gap:20px;padding:24px 16px}
+ .row:hover{background:var(--hov)}
+ .ic{width:60px;height:60px;border-radius:16px}
+ .ic svg{width:34px;height:34px}
+ .txt b{font-size:21px}
+ .txt span{font-size:15px}
 }
+@media (max-width:879px){.wrap{display:contents}.side{display:flex;flex-direction:column}.maj2{display:none}}
+.maj2{margin:16px 0 0;font-size:14px;color:var(--mut)}
+.maj2:empty{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="home">
-  <div class="hd g"><span class="brand">Outils rayon</span><small>4 outils</small></div>
-  <nav class="stack" aria-label="Outils">
-    <a class="tile t-roll" href="comptage/" style="--i:0">
-      <div class="tx"><h2>Comptage rouleaux</h2><p>Mètres carrés d'un rouleau entamé</p></div>
-      <div class="art"><svg viewBox="0 0 100 100"><ellipse cx="34" cy="50" rx="20" ry="30"/><ellipse cx="34" cy="50" rx="12" ry="18"/><ellipse cx="34" cy="50" rx="5" ry="8"/><path d="M34 20H80M34 80H80M80 20c11 0 20 13 20 30s-9 30-20 30"/></svg></div>
+<main class="home">
+ <div class="wrap">
+  <div class="intro">
+   <svg class="logo" role="img" aria-label="Logo M Project" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0f1b3f"/><path d="M13 34V15l11 11 11-11v19" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h1>M Project</h1>
+   <p class="tag">Les outils du vendeur en rayon : calculs, fiches palette, prix et promos du jour.</p>
+   <p class="maj2" id="maj2"></p>
+  </div>
+  <div class="side">
+   <p class="maj" id="maj"></p>
+   <nav aria-label="Outils">
+    <a class="row roll" href="comptage/">
+     <div class="ic"><svg aria-hidden="true" viewBox="0 0 100 100"><ellipse cx="34" cy="50" rx="20" ry="30"/><ellipse cx="34" cy="50" rx="8" ry="12"/><path d="M34 20H80M34 80H80M80 20c11 0 20 13 20 30s-9 30-20 30"/></svg></div>
+     <div class="txt"><b>Comptage rouleaux</b><span>Mètres carrés d'un rouleau entamé</span></div>
+     <svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
     </a>
-    <a class="tile t-pal" href="fiches-palette/" style="--i:1">
-      <div class="tx"><h2>Fiches palette</h2><p>Quantité et code-barres, prêts à imprimer</p></div>
-      <div class="art"><svg viewBox="0 0 100 100"><rect x="14" y="44" width="34" height="28" rx="2"/><rect x="52" y="44" width="34" height="28" rx="2"/><rect x="32" y="16" width="34" height="28" rx="2"/><path d="M8 72H92M8 82H92M14 72V82M50 72V82M86 72V82"/></svg></div>
+    <a class="row pal" href="fiches-palette/">
+     <div class="ic"><svg aria-hidden="true" viewBox="0 0 100 100"><rect x="14" y="44" width="34" height="28" rx="2"/><rect x="52" y="44" width="34" height="28" rx="2"/><rect x="32" y="16" width="34" height="28" rx="2"/><path d="M8 82H92"/></svg></div>
+     <div class="txt"><b>Fiches palette</b><span>Quantité et code-barres, prêts à imprimer</span></div>
+     <svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
     </a>
-    <a class="tile t-cat" href="catalogue/" style="--i:2">
-      <div class="tx"><h2>Catalogue</h2><p>Salle de bain et sol, prix et devis</p></div>
-      <div class="art"><svg viewBox="0 0 100 100"><path d="M50 26C40 18 24 16 10 18V80C24 78 40 80 50 88C60 80 76 78 90 80V18C76 16 60 18 50 26Z"/><path d="M50 26V88M20 32C28 31 36 32 42 35M20 44C28 43 36 44 42 47M58 35C64 32 72 31 80 32M58 47C64 44 72 43 80 44"/></svg></div>
+    <a class="row cat" href="catalogue/">
+     <div class="ic"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M50 26C40 18 24 16 10 18V80C24 78 40 80 50 88C60 80 76 78 90 80V18C76 16 60 18 50 26Z"/><path d="M50 26V88"/></svg></div>
+     <div class="txt"><b>Catalogue</b><span>Salle de bain et sol, prix et devis</span></div>
+     <svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
     </a>
-    <a class="tile t-promo" href="promos/" style="--i:3">
-      <div class="tx"><h2>Promos</h2><p>Offres en cours, mises à jour chaque matin</p></div>
-      <div class="art"><svg viewBox="0 0 100 100"><path d="M52 12H86V46L46 86 12 52Z"/><circle cx="72" cy="26" r="5"/><path d="M38 64L60 42"/><circle cx="40" cy="46" r="4"/><circle cx="58" cy="62" r="4"/></svg></div>
+    <a class="row pro" href="promos/">
+     <div class="ic"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M52 12H86V46L46 86 12 52Z"/><circle cx="70" cy="28" r="5"/></svg></div>
+     <div class="txt"><b>Promos</b><span>Offres en cours, mises à jour chaque matin</span></div>
+     <svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
     </a>
-  </nav>
-</div>
+   </nav>
+  </div>
+ </div>
+</main>
+<script>
+fetch('promos/promos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ const m=d&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.maj||'');if(!m)return;
+ const t='Promos mises à jour le '+m[3]+'/'+m[2];
+ document.getElementById('maj').textContent=t;document.getElementById('maj2').textContent=t;
+}).catch(()=>{});
+</script>
 </body>
 </html>
