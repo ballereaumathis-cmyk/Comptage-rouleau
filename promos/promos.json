@@ -1,6 +1,34 @@
 {
- "maj": "2026-12-22",
+ "maj": "2026-12-23",
  "offres": [
+  {
+   "source": "releve",
+   "rayon": "Chauffage",
+   "remise": "Accessoire offert",
+   "titre": "Radiateurs Noirot : passerelle intuis connect offerte",
+   "detail": "La passerelle intuis connect Noirot est offerte pour l'achat d'au moins 2 radiateurs Noirot parmi une sélection.",
+   "conditions": "L'offre s'applique au panier après l'ajout de tous les produits.",
+   "cartes": "",
+   "debut": "2026-11-09",
+   "fin": "2026-12-31",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Chauffage",
+   "remise": "Accessoire offert",
+   "titre": "Radiateurs Sauter Sibayak 2 : boîtier CozyBox offert",
+   "detail": "Un boîtier CozyBox offert pour l'achat d'au moins 2 radiateurs Sauter Sibayak 2.",
+   "conditions": "La remise s'applique directement au panier.",
+   "cartes": "",
+   "debut": "2026-12-02",
+   "fin": "2027-01-05",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
   {
    "source": "releve",
    "rayon": "Chauffage",
@@ -12,6 +40,20 @@
    "debut": "",
    "fin": "",
    "url": "https://www.castorama.fr/",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Chauffage",
+   "remise": "Accessoire offert",
+   "titre": "Sèche-serviettes Sauter Marapi : patère offerte",
+   "detail": "Une patère galet offerte pour l'achat d'un sèche-serviettes de la gamme Marapi, sur une sélection de produits.",
+   "conditions": "La remise s'applique après l'ajout des deux produits au panier.",
+   "cartes": "",
+   "debut": "",
+   "fin": "",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
    "lien": "",
    "lien_texte": ""
   },
@@ -81,7 +123,7 @@
    "cartes": "",
    "debut": "",
    "fin": "2026-12-24",
-   "url": "https://www.castorama.fr/",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
    "lien": "",
    "lien_texte": ""
   },
@@ -124,6 +166,34 @@
    "debut": "2026-09-23",
    "fin": "2027-01-05",
    "url": "https://www.castorama.fr/bonnes-affaires/nos-meilleures-offres-du-moment/outillage-electroportatif/cat_id_0008295.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Outillage",
+   "remise": "Jusqu'à 100 € remboursés",
+   "titre": "Offre de remboursement Stanley",
+   "detail": "Jusqu'à 100 € remboursés sur l'achat d'un ou plusieurs produits Stanley.",
+   "conditions": "Voir conditions en bas de la fiche produit.",
+   "cartes": "",
+   "debut": "2026-10-01",
+   "fin": "2027-01-15",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Outillage",
+   "remise": "Jusqu'à 100 € remboursés",
+   "titre": "Offre de remboursement Facom",
+   "detail": "Jusqu'à 100 € remboursés sur l'achat d'un ou plusieurs produits Facom.",
+   "conditions": "Voir conditions en bas de la fiche produit.",
+   "cartes": "",
+   "debut": "2026-10-15",
+   "fin": "2027-01-15",
+   "url": "https://www.castorama.fr/rapporteur-d-angle-de-mecanicien-inox-facom-sc-1885-00-170-mm/3148510535746_CAFR.prd",
    "lien": "",
    "lien_texte": ""
   },
@@ -240,6 +310,20 @@
    "lien_texte": ""
   },
   {
+   "source": "releve",
+   "rayon": "Salle de bain",
+   "remise": "50 € remboursés",
+   "titre": "Pack WC suspendu Geberit G-400 Rimfree",
+   "detail": "50 € remboursés pour l'achat d'un pack WC suspendu Geberit G-400 Rimfree.",
+   "conditions": "Voir conditions en bas de la fiche produit.",
+   "cartes": "",
+   "debut": "2026-12-02",
+   "fin": "2027-01-05",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
    "source": "catalogue",
    "rayon": "Sol",
    "remise": "−15 %",
@@ -268,5 +352,5 @@
    "lien_texte": ""
   }
  ],
- "maj_catalogue": "2026-12-22"
+ "maj_catalogue": "2026-12-23"
 }
