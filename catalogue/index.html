@@ -1275,7 +1275,7 @@ function card(o,now){var s=dd(o.s),e=new Date(dd(o.e).getTime()+MS-1);if(now>e)r
 function build(){var now=new Date(),ba=OPS.filter(function(o){return o.g==="ba"}).map(function(o){return card(o,now)}).join(""),st=OPS.filter(function(o){return o.g==="st"}).map(function(o){return card(o,now)}).join("");
  var host=$("v-home"),sec=$("ops");if(!sec){sec=document.createElement("section");sec.id="ops";sec.className="ops g";sec.setAttribute("aria-labelledby","opsH");host.insertBefore(sec,$("solz"))}
  if(!ba&&!st){sec.hidden=true;return}sec.hidden=false;
- sec.innerHTML='<div class="ops-h"><h2 id="opsH">En ce moment</h2><small>Relevé sur castorama.fr le 24/12/2026. À confirmer en magasin.</small></div>'
+ sec.innerHTML='<div class="ops-h"><h2 id="opsH">En ce moment</h2><small>Relevé sur castorama.fr le 25/12/2026. À confirmer en magasin.</small></div>'
   +(ba?'<div class="ops-g"><h3>Rayon salle de bain</h3><div class="ops-l">'+ba+'</div></div>':"")
   +(st?'<div class="ops-g"><h3>Tout le magasin</h3><div class="ops-l">'+st+'</div></div>':"")}
 build();

@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-24",
+ "maj": "2026-12-25",
  "offres": [
   {
    "source": "releve",
@@ -115,20 +115,6 @@
   },
   {
    "source": "releve",
-   "rayon": "Noël",
-   "remise": "15 € offerts",
-   "titre": "Sapins naturels : 15 € remboursés en carte cadeau",
-   "detail": "Tous les sapins naturels à 15 € remboursés en carte cadeau, jusqu'au 24 décembre.",
-   "conditions": "Dans la limite des stocks disponibles. Valable en magasin et sur castorama.fr, hors livraison à domicile. Sapins vendus par Castorama uniquement. Carte cadeau valable jusqu'au 28/02.",
-   "cartes": "",
-   "debut": "",
-   "fin": "2026-12-24",
-   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
-   "lien": "",
-   "lien_texte": ""
-  },
-  {
-   "source": "releve",
    "rayon": "Outillage",
    "remise": "Jusqu'à 20 € remboursés",
    "titre": "Offre de remboursement Metabo",
@@ -138,6 +124,20 @@
    "debut": "2026-10-15",
    "fin": "2026-12-31",
    "url": "https://www.castorama.fr/bonnes-affaires/nos-meilleures-offres-du-moment/outillage-electroportatif/cat_id_0008295.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Outillage",
+   "remise": "Jusqu'à 200 € remboursés",
+   "titre": "Offre de remboursement AEG",
+   "detail": "Jusqu'à 200 € remboursés pour l'achat de 1 ou 2 outils AEG.",
+   "conditions": "Voir conditions en bas de la fiche produit.",
+   "cartes": "",
+   "debut": "2026-11-01",
+   "fin": "2026-12-31",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-outillage/cat_id_0009335.cat",
    "lien": "",
    "lien_texte": ""
   },
@@ -166,6 +166,20 @@
    "debut": "2026-09-23",
    "fin": "2027-01-05",
    "url": "https://www.castorama.fr/bonnes-affaires/nos-meilleures-offres-du-moment/outillage-electroportatif/cat_id_0008295.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Outillage",
+   "remise": "Starter kit offert",
+   "titre": "Outils nus 18V AEG : starter kit offert",
+   "detail": "Un starter kit AEG offert pour l'achat d'un outil nu AEG ; pour 3 outils achetés, le starter kit et une caisse de rangement offerts.",
+   "conditions": "La remise s'applique au panier.",
+   "cartes": "",
+   "debut": "2026-11-04",
+   "fin": "2027-01-05",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-outillage/cat_id_0009335.cat",
    "lien": "",
    "lien_texte": ""
   },
@@ -352,5 +366,5 @@
    "lien_texte": ""
   }
  ],
- "maj_catalogue": "2026-12-24"
+ "maj_catalogue": "2026-12-25"
 }
