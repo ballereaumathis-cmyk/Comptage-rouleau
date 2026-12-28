@@ -100,6 +100,7 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
 <style>
 .pv{position:sticky;top:12px}
 .sheet{container-type:inline-size;aspect-ratio:297/210;background:#fff;color:#000;border-radius:4px;box-shadow:0 2px 14px rgb(0 0 0/.18);padding:3.4cqw;font-family:Arial,Helvetica,sans-serif}
+.sheet .in,.min{-webkit-text-stroke:.035em #000}
 .in{border:.27cqw solid #000;height:100%;padding:2.7cqw 2.7cqw 2cqw;display:flex;flex-direction:column}
 .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.27cqw solid #000;padding-bottom:1.2cqw;gap:2cqw}
 .hd b{font-size:3.6cqw;letter-spacing:.1cqw}
@@ -169,11 +170,18 @@ function bits(code){
 }
 const guard=i=>i<3||(i>=45&&i<50)||i>=92;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function svg(code,b){
+function svg(code,b,big){
   const m=2,x0=22;let r="";
   for(let i=0;i<95;i++)if(b[i]==="1")r+=`<rect x="${x0+i*m}" y="0" width="${m}" height="${guard(i)?70:62}"/>`;
-  const t=(s,x,a)=>`<text x="${x}" y="80" font-size="16" font-family="monospace" text-anchor="${a||"middle"}">${s}</text>`;
-  return `<svg viewBox="0 0 226 84" role="img" aria-label="Code-barres ${code}">${r}${t(code[0],x0-5,"end")}${t(code.slice(1,7),x0+48)}${t(code.slice(7),x0+142)}</svg>`;
+  const t=(s,x,a)=>`<text x="${x}" y="80" font-size="16" font-weight="700" font-family="monospace" text-anchor="${a||"middle"}" stroke="#000" stroke-width=".5">${s}</text>`;
+  const end=big?`<text x="113" y="128" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" stroke="#000"><tspan font-size="17" stroke-width=".6">${code.slice(0,9)} </tspan><tspan font-size="50" stroke-width="1.75">${code.slice(9)}</tspan></text>`:"";
+  return `<svg viewBox="0 0 226 ${big?134:84}" role="img" aria-label="Code-barres ${code}">${r}${t(code[0],x0-5,"end")}${t(code.slice(1,7),x0+48)}${t(code.slice(7),x0+142)}${end}</svg>`;
+}
+function txt(doc,s,x,y,o){
+  const lw=doc.getLineWidth();doc.setDrawColor(0);doc.setLineJoin("round");
+  doc.setLineWidth(doc.getFontSize()*.3528*.035);
+  doc.text(s,x,y,Object.assign({renderingMode:"fillThenStroke"},o||{}));
+  doc.setLineWidth(lw);doc.setLineJoin("miter");
 }
 const num=v=>parseFloat(String(v).replace(",","."));
 const fmt=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:2}).replace(/[\u202f\u00a0]/g," ");
@@ -203,7 +211,7 @@ function draw(){
   $("pEan").textContent=v.ean?`EAN : ${v.ean}`:"";
   $("pQ").textContent=v.q||"–";
   $("pU").textContent=v.u;
-  $("pBc").innerHTML=b?svg(v.ean,b):"";
+  $("pBc").innerHTML=b?svg(v.ean,b,1):"";
   $("pW").innerHTML=v.w>0&&v.q?`Poids total produit<b>${esc(fmt(v.w*v.q))} kg</b>(${v.q} × ${esc(fmt(v.w))} kg)`:"";
   $("pDt").textContent=v.dt?`Date : ${frDate(v.dt)}`:"";
   const m=eanMsg(v.ean);$("msg").textContent=m;$("msg").className="msg"+(m?" err":"");
@@ -211,14 +219,14 @@ function draw(){
 }
 function pdf(v){
   const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
-  const T=(s,x,y,size,style,align)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);doc.text(String(s),x,y,{align:align||"left"})};
+  const T=(s,x,y,size,style,align)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);txt(doc,String(s),x,y,{align:align||"left"})};
   doc.setLineWidth(.8);doc.rect(10,10,277,190);
   T("FICHE PALETTE",18,27,26,"bold");
   if(v.brand)T(v.brand.toUpperCase(),279,27,17,"bold","right");
   doc.line(18,32,279,32);
   doc.setFont("helvetica","bold");let fs=22,lines;
   do{doc.setFontSize(fs);lines=doc.splitTextToSize((v.des||"").toUpperCase(),261);fs--}while(lines.length>2&&fs>14);
-  lines=lines.slice(0,2);doc.text(lines,18,44);
+  lines=lines.slice(0,2);txt(doc,lines,18,44);
   let y=44+lines.length*(fs+1)*.42;
   if(v.pack){T(v.pack,18,y+1,17,"bold");y+=8}
   const meta=[v.ref&&`Réf. fabricant : ${v.ref}`,v.ean&&`EAN : ${v.ean}`].filter(Boolean).join("      ");
@@ -232,14 +240,20 @@ function pdf(v){
   const b=bits(v.ean),cx=224;
   if(b){
     const mw=.9,x0=cx-95*mw/2,by=top+2;doc.setFillColor(0,0,0);
-    for(let i=0;i<95;i++)if(b[i]==="1")doc.rect(x0+i*mw,by,mw,guard(i)?36:32,"F");
-    doc.setFont("courier","normal");doc.setFontSize(15);
-    doc.text(v.ean[0],x0-2,by+42,{align:"right"});
-    doc.text(v.ean.slice(1,7),x0+24*mw,by+42,{align:"center"});
-    doc.text(v.ean.slice(7),x0+71*mw,by+42,{align:"center"});
+    for(let i=0;i<95;i++)if(b[i]==="1")doc.rect(x0+i*mw,by,mw,guard(i)?31:28,"F");
+    doc.setFont("courier","bold");doc.setFontSize(15);
+    txt(doc,v.ean[0],x0-2,by+37,{align:"right"});
+    txt(doc,v.ean.slice(1,7),x0+24*mw,by+37,{align:"center"});
+    txt(doc,v.ean.slice(7),x0+71*mw,by+37,{align:"center"});
+    // fin du code en grand, lisible de loin
+    const a=v.ean.slice(0,9)+" ",z=v.ean.slice(9);
+    doc.setFont("helvetica","bold");doc.setFontSize(17);const wa=doc.getTextWidth(a);
+    doc.setFontSize(54);const wz=doc.getTextWidth(z),sx=cx-(wa+wz)/2,ey=by+57;
+    doc.setFontSize(17);txt(doc,a,sx,ey);
+    doc.setFontSize(54);txt(doc,z,sx+wa,ey);
   }
   if(v.w>0&&v.q){
-    const wy=b?top+58:top+bh/2-8;
+    const wy=b?Math.min(top+69,178-19):top+bh/2-8;
     T("Poids total produit",cx,wy,14,"normal","center");
     T(`${fmt(v.w*v.q)} kg`,cx,wy+10,24,"bold","center");
     T(`(${v.q} × ${fmt(v.w)} kg)`,cx,wy+17,11,"normal","center");
@@ -278,7 +292,7 @@ function totW(ls){
 }
 function pdfMulti(ls,dt){
   const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-  const T=(s,x,y,size,style,align)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);doc.text(String(s),x,y,{align:align||"left"})};
+  const T=(s,x,y,size,style,align)=>{doc.setFont("helvetica",style||"normal");doc.setFontSize(size);txt(doc,String(s),x,y,{align:align||"left"})};
   const pages=Math.ceil(ls.length/PER),RH=34;
   for(let pg=0;pg<pages;pg++){
     if(pg)doc.addPage();
@@ -292,7 +306,7 @@ function pdfMulti(ls,dt){
       const qs=String(l.q);T(qs,35,y+19,qs.length>3?28:40,"bold","center");
       T(l.u.toUpperCase(),35,y+RH-6,10,"bold","center");
       doc.setFont("helvetica","bold");doc.setFontSize(11);
-      const dl=doc.splitTextToSize((l.des||"").toUpperCase(),68).slice(0,2);doc.text(dl,60,y+10);
+      const dl=doc.splitTextToSize((l.des||"").toUpperCase(),68).slice(0,2);txt(doc,dl,60,y+10);
       let ty=y+10+dl.length*4.6;
       const sub=[l.brand,l.pack].filter(Boolean).join(" · ");
       if(sub){T(doc.splitTextToSize(sub,68)[0],60,ty,9.5);ty+=4.6}
@@ -302,9 +316,9 @@ function pdfMulti(ls,dt){
         const mw=.66,x0=131,by=y+3;doc.setFillColor(0,0,0);
         for(let k=0;k<95;k++)if(b[k]==="1")doc.rect(x0+k*mw,by,mw,guard(k)?22:20,"F");
         doc.setFont("courier","bold");doc.setFontSize(12);
-        doc.text(l.ean[0],x0-1.5,by+27,{align:"right"});
-        doc.text(l.ean.slice(1,7),x0+24*mw,by+27,{align:"center"});
-        doc.text(l.ean.slice(7),x0+71*mw,by+27,{align:"center"});
+        txt(doc,l.ean[0],x0-1.5,by+27,{align:"right"});
+        txt(doc,l.ean.slice(1,7),x0+24*mw,by+27,{align:"center"});
+        txt(doc,l.ean.slice(7),x0+71*mw,by+27,{align:"center"});
       }
       doc.setLineWidth(.3);doc.line(15,y+RH,195,y+RH);
     });
