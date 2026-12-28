@@ -39,6 +39,18 @@ button.ghost{border-color:var(--line);font-weight:600}
 h2{margin:4px 0 0;font-size:15px}
 .eanrow{display:flex;gap:8px;margin-top:-6px}
 .eanrow input{flex:1;font-size:18px;font-weight:700;letter-spacing:1px}
+.eanrow .cam{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--panel);white-space:nowrap}
+.eanrow .cam svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#scan{border:0;padding:0;background:#000;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0}
+#scan::backdrop{background:#000}
+#scan[open]{display:flex;flex-direction:column}
+.sv{position:relative;flex:1;overflow:hidden}
+.sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv .fr{position:absolute;left:8%;right:8%;top:50%;height:26%;transform:translateY(-50%);border:3px solid var(--yl);border-radius:12px;box-shadow:0 0 0 100vmax rgb(0 0 0/.45)}
+.sv .fr::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+.sb{padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center;background:#000}
+.sb p{margin:0;font-size:15px}
+.sb button{border-color:#fff;color:#fff;font-size:17px}
 .msg.ok{color:var(--r1);font-weight:600}
 .msg a{color:inherit}
 .mode{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
@@ -64,7 +76,7 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
 <form id="f" autocomplete="off">
   <div class="mode" role="group" aria-label="Type de fiche"><button type="button" id="m1" aria-pressed="true">Un article</button><button type="button" id="mN" aria-pressed="false">Plusieurs articles</button></div>
   <label for="ean">Code EAN <small>13 chiffres, scannez ou tapez</small></label>
-  <div class="eanrow"><input id="ean" inputmode="numeric" maxlength="13" value="3555432149539" aria-label="Code EAN"></div>
+  <div class="eanrow"><input id="ean" inputmode="numeric" maxlength="13" value="3555432149539" aria-label="Code EAN"><button type="button" class="cam" id="camBtn" hidden aria-label="Scanner le code-barres avec l'appareil photo"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Scanner</button></div>
   <div class="msg" id="lk" role="status"></div>
   <label>Désignation<input id="des" value="Joint spécial terrasse – beige"></label>
   <div class="row">
@@ -90,6 +102,10 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
     <ol class="lines" id="lines"></ol>
     <button type="button" class="ghost" id="lnClr">Vider la liste</button>
   </div>
+  <dialog id="scan" aria-label="Scanner un code-barres">
+    <div class="sv"><video id="scanV" playsinline muted></video><div class="fr"></div></div>
+    <div class="sb"><p id="scanMsg">Placez le code-barres dans le cadre.</p><button type="button" id="scanX">Annuler</button></div>
+  </dialog>
   <button class="go" type="submit" id="dl">Télécharger le PDF</button>
   <div class="msg" id="msg" role="status"></div>
   <button type="button" class="ghost" id="clr">Nouvel article (vider)</button>
@@ -473,6 +489,59 @@ async function lookup(){
 $("ean").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookup()}});
 let lastAuto="";
 $("ean").addEventListener("input",()=>{const e=$("ean").value.replace(/\D/g,"");if(e.length===13&&e!==lastAuto&&bits(e)){lastAuto=e;lookup()}});
+/* ---- Scan du code-barres avec l'appareil photo du téléphone ---- */
+{
+  const dlg=$("scan"),vid=$("scanV"),sm=$("scanMsg");
+  let stream=null,timer=0,run=0;
+  if(navigator.mediaDevices?.getUserMedia)$("camBtn").hidden=false;
+  const loadZx=()=>window.ZXing?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="../lib/zxing.min.js";sc.onload=ok;sc.onerror=ko;document.head.append(sc)});
+  async function makeReader(){
+    /* Lecteur intégré du navigateur (Android, Chrome) ; sinon ZXing (iPhone, Firefox) */
+    try{if("BarcodeDetector" in window&&(await BarcodeDetector.getSupportedFormats()).includes("ean_13")){
+      const bd=new BarcodeDetector({formats:["ean_13","upc_a"]});
+      return async src=>(await bd.detect(src)).map(x=>x.rawValue);
+    }}catch(e){}
+    await loadZx();
+    const Z=window.ZXing,hints=new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.UPC_A]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
+    const rd=new Z.MultiFormatReader();rd.setHints(hints);
+    const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+    return async src=>{
+      const w=src.videoWidth,h=src.videoHeight;if(!w)return[];
+      const bh=Math.round(h*.4);cv.width=w;cv.height=bh;cx.drawImage(src,0,(h-bh)/2,w,bh,0,0,w,bh);
+      try{return[rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()]}catch(e){return[]}
+    };
+  }
+  function stop(){run++;clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null}
+  function close(){stop();if(dlg.open)dlg.close()}
+  function found(code){
+    close();navigator.vibrate?.(120);
+    const e=$("ean");e.value=code;e.dispatchEvent(new Event("input",{bubbles:true}));
+    if(!recent.some(x=>x.ean===code)){clearArt();setLk(`Code scanné : ${code}. Article pas encore dans vos récents : complétez la désignation.`,"ok");$("des").focus()}
+  }
+  $("camBtn").addEventListener("click",async()=>{
+    const id=++run;sm.textContent="Ouverture de l'appareil photo…";dlg.showModal();
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});
+      if(id!==run){stream.getTracks().forEach(t=>t.stop());return}
+      vid.srcObject=stream;await vid.play();
+      const [tr]=stream.getVideoTracks();try{if(tr.getCapabilities?.().focusMode?.includes("continuous"))await tr.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}
+      const read=await makeReader();if(id!==run)return;
+      sm.textContent="Placez le code-barres dans le cadre, bien à plat.";
+      const tick=async()=>{
+        if(id!==run)return;
+        let got="";try{for(let c of await read(vid)){c=String(c).replace(/\D/g,"");if(c.length===12)c="0"+c;if(bits(c)){got=c;break}}}catch(e){}
+        if(id!==run)return;
+        if(got)found(got);else timer=setTimeout(tick,120);
+      };tick();
+    }catch(err){
+      if(id!==run)return;stop();
+      sm.textContent=err?.name==="NotAllowedError"?"Accès à l'appareil photo refusé. Autorisez-le dans les réglages du navigateur pour ce site, puis réessayez.":err?.name==="NotFoundError"?"Aucun appareil photo trouvé sur cet appareil.":"Impossible d'ouvrir l'appareil photo ou le lecteur de code-barres. Tapez le code à la main.";
+    }
+  });
+  $("scanX").addEventListener("click",close);
+  dlg.addEventListener("close",stop);
+}
 $("dt").value=today();
 showRecent();showLines();setMode(multi);
 }
