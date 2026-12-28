@@ -150,7 +150,7 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
 .mt2 b{font-size:2.2cqw;line-height:1.2;max-height:5.3cqw}
 .msub{font-size:1.9cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mean{margin-top:auto;white-space:nowrap;font-size:1.9cqw;font-weight:700;line-height:1}
-.mean big{font-size:4.6cqw}
+.mean big{font-size:3.4cqw}
 .mft{border-top:.25cqw solid #000;padding-top:1cqw;font-size:2.6cqw;font-weight:700;margin-top:auto}
 </style>
 <section class="pv" aria-label="Aperçu de la fiche">
@@ -334,7 +334,7 @@ function pdfMulti(ls,dt){
       {/* fin du code en grand, lisible de loin */
         const a=`EAN ${l.ean.slice(0,9)} `,z=l.ean.slice(9),ey=y+RH-4;
         doc.setFont("helvetica","bold");doc.setFontSize(11);txt(doc,a,60,ey);const wa=doc.getTextWidth(a);
-        doc.setFontSize(26);txt(doc,z,60+wa,ey);
+        doc.setFontSize(19);txt(doc,z,60+wa,ey);
       }
       const b=bits(l.ean);
       if(b){
