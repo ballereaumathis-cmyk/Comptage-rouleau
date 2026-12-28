@@ -146,6 +146,11 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
 .mq b{display:block;font-size:10cqw;line-height:1}.mq small{font-size:2.6cqw;font-weight:700;text-transform:uppercase}
 .mt2{font-size:2.6cqw;line-height:1.25}.mt2 b{display:block;font-size:2.7cqw;text-transform:uppercase;max-height:7.6cqw;overflow:hidden}
 .mr svg{width:100%;height:auto}
+.mt2{align-self:stretch;display:flex;flex-direction:column;padding:1.6cqw 0 1.2cqw}
+.mt2 b{font-size:2.2cqw;line-height:1.2;max-height:5.3cqw}
+.msub{font-size:1.9cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mean{margin-top:auto;white-space:nowrap;font-size:1.9cqw;font-weight:700;line-height:1}
+.mean big{font-size:4.6cqw}
 .mft{border-top:.25cqw solid #000;padding-top:1cqw;font-size:2.6cqw;font-weight:700;margin-top:auto}
 </style>
 <section class="pv" aria-label="Aperçu de la fiche">
@@ -298,7 +303,7 @@ function showLines(){
 function drawMulti(){
   const dt=$("dt").value;
   $("mDt").textContent=dt?frDate(dt):"";
-  $("mRows").innerHTML=lines.slice(0,PER).map(l=>{const b=bits(l.ean);return `<div class="mr"><div class="mq"><b>${esc(l.q)}</b><small>${esc(l.u)}</small></div><div class="mt2"><b>${esc(l.des)}</b>${esc([l.brand,l.pack].filter(Boolean).join(" · "))}<br><strong style="font-size:3.2cqw">EAN ${esc(l.ean)}</strong></div><div>${b?svg(l.ean,b):""}</div></div>`}).join("")||`<div class="mr"><div class="mt2" style="grid-column:1/-1;text-align:center">Aucune ligne pour l'instant</div></div>`;
+  $("mRows").innerHTML=lines.slice(0,PER).map(l=>{const b=bits(l.ean);return `<div class="mr"><div class="mq"><b>${esc(l.q)}</b><small>${esc(l.u)}</small></div><div class="mt2"><b>${esc(l.des)}</b><span class="msub">${esc([l.brand,l.pack].filter(Boolean).join(" · "))}</span><span class="mean">EAN ${esc(l.ean.slice(0,9))} <big>${esc(l.ean.slice(9))}</big></span></div><div>${b?svg(l.ean,b):""}</div></div>`}).join("")||`<div class="mr"><div class="mt2" style="grid-column:1/-1;text-align:center">Aucune ligne pour l'instant</div></div>`;
   const pages=Math.max(1,Math.ceil(lines.length/PER));
   $("mFt").textContent=`${lines.length} article${lines.length>1?"s":""}`+(pages>1?` · ${pages} pages`:"")+totW(lines);
 }
@@ -326,7 +331,11 @@ function pdfMulti(ls,dt){
       let ty=y+10+dl.length*4.6;
       const sub=[l.brand,l.pack].filter(Boolean).join(" · ");
       if(sub){T(doc.splitTextToSize(sub,68)[0],60,ty,9.5);ty+=4.6}
-      T(`EAN ${l.ean}`,60,ty+1,12,"bold");
+      {/* fin du code en grand, lisible de loin */
+        const a=`EAN ${l.ean.slice(0,9)} `,z=l.ean.slice(9),ey=y+RH-4;
+        doc.setFont("helvetica","bold");doc.setFontSize(11);txt(doc,a,60,ey);const wa=doc.getTextWidth(a);
+        doc.setFontSize(26);txt(doc,z,60+wa,ey);
+      }
       const b=bits(l.ean);
       if(b){
         const mw=.66,x0=131,by=y+3;doc.setFillColor(0,0,0);
