@@ -33,9 +33,19 @@ button.go{background:var(--yl);border-color:var(--yl);color:#0f1b3f;font-size:18
 button.ghost{border-color:var(--line);font-weight:600}
 .msg{font-size:14px;min-height:1.4em;color:var(--mute)}
 .msg.err{color:var(--acc);font-weight:600}
-.recent{display:flex;flex-wrap:wrap;gap:6px}
-.recent button{font-size:13px;min-height:36px;padding:4px 10px;border:1px solid var(--line);font-weight:600;text-align:left}
+.recent{display:grid;gap:6px}
+.recent .it{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}
+.recent button{font-size:14px;min-height:48px;padding:6px 10px;border:1px solid var(--line);font-weight:600;text-align:left;line-height:1.25}
+.recent button b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent button small{font-weight:400;color:var(--mute)}
+.recent button small strong{color:var(--ink);font-size:15px}
+.recent button.del{padding:0;text-align:center;font-size:20px;color:var(--mute)}
 .recent button:hover{border-color:var(--ink)}
+.recent .none{color:var(--mute);font-size:14px}
+.sug{display:grid;gap:6px;margin-top:-4px}
+.sug[hidden]{display:none}
+.sug button{border:2px solid var(--yl);text-align:left;font-size:14px;line-height:1.25;padding:6px 10px}
+.sug button small strong{font-size:15px}
 h2{margin:4px 0 0;font-size:15px}
 .eanrow{display:flex;gap:8px;margin-top:-6px}
 .eanrow input{flex:1;font-size:18px;font-weight:700;letter-spacing:1px}
@@ -77,6 +87,7 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
   <div class="mode" role="group" aria-label="Type de fiche"><button type="button" id="m1" aria-pressed="true">Un article</button><button type="button" id="mN" aria-pressed="false">Plusieurs articles</button></div>
   <label for="ean">Code EAN <small>13 chiffres, scannez ou tapez</small></label>
   <div class="eanrow"><input id="ean" inputmode="numeric" maxlength="13" value="3555432149539" aria-label="Code EAN"><button type="button" class="cam" id="camBtn" hidden aria-label="Scanner le code-barres avec l'appareil photo"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Scanner</button></div>
+  <div class="sug" id="sug" hidden aria-label="Articles récents correspondants"></div>
   <div class="msg" id="lk" role="status"></div>
   <label>Désignation<input id="des" value="Joint spécial terrasse – beige"></label>
   <div class="row">
@@ -109,7 +120,8 @@ button.add{border-color:var(--m1);color:var(--m2);border-radius:999px;font-size:
   <button class="go" type="submit" id="dl">Télécharger le PDF</button>
   <div class="msg" id="msg" role="status"></div>
   <button type="button" class="ghost" id="clr">Nouvel article (vider)</button>
-  <h2>Articles récents</h2>
+  <h2 id="recH">Articles récents</h2>
+  <input id="recQ" type="search" placeholder="Chercher : nom, marque ou fin du code" aria-label="Chercher dans les articles récents" hidden>
   <div class="recent" id="rec"></div>
 </form>
 
@@ -353,28 +365,53 @@ function pdfMulti(ls,dt){
   }
   return doc;
 }
-const KEY="fichesPalette.recent";
+const KEY="fichesPalette.recent",MAXR=40;
 let recent=[];try{recent=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+/* un seul exemplaire par code EAN (le plus récent), ou par désignation sans EAN */
+const rkey=r=>r.ean||"d:"+(r.des||"").toLowerCase();
+recent=recent.filter((r,i,a)=>(r.ean||r.des)&&a.findIndex(x=>rkey(x)===rkey(r))===i);
 if(!recent.length)recent=[{ean:"3555432149539",des:"Joint spécial terrasse – beige",brand:"Parexlanko",ref:"03290",pack:"Sac de 25 kg",w:"25",u:"sacs",q:"10"}];
+const storeRecent=()=>{try{localStorage.setItem(KEY,JSON.stringify(recent))}catch(e){}};
+const eanHtml=e=>e?`EAN ${esc(e.slice(0,9))}<strong>${esc(e.slice(9))}</strong>`:"Sans EAN";
+const recBtn=r=>`<b>${esc(r.des||"(sans désignation)")}</b><small>${eanHtml(r.ean)} · ${esc(r.q)} ${esc(r.u)}${r.brand?" · "+esc(r.brand):""}</small>`;
 function showRecent(){
-  $("rec").innerHTML=recent.map((r,i)=>`<button type="button" data-i="${i}">${esc(r.des||r.ean)}<br><small>${esc(r.ean)} · ${esc(r.q)} ${esc(r.u)}</small></button>`).join("");
+  const q=($("recQ").value||"").trim().toLowerCase(),d=q.replace(/\D/g,"");
+  $("recQ").hidden=recent.length<6;
+  $("recH").textContent=`Articles récents (${recent.length})`;
+  const list=recent.map((r,i)=>[r,i]).filter(([r])=>!q||[r.des,r.brand,r.ref,r.pack].join(" ").toLowerCase().includes(q)||(d.length>=3&&r.ean.includes(d)));
+  $("rec").innerHTML=list.map(([r,i])=>`<div class="it"><button type="button" data-i="${i}">${recBtn(r)}</button><button type="button" class="del" data-del="${i}" aria-label="Retirer ${esc(r.des||r.ean)} des récents">×</button></div>`).join("")||`<p class="none">${recent.length?"Aucun article ne correspond.":"Les articles apparaîtront ici après un téléchargement ou un ajout de ligne."}</p>`;
 }
 function remember(v){
   const r={ean:v.ean,des:v.des,brand:v.brand,ref:v.ref,pack:v.pack,w:$("w").value,u:v.u,q:String(v.q)};
-  recent=[r,...recent.filter(x=>x.ean!==r.ean||x.des!==r.des)].slice(0,12);
-  try{localStorage.setItem(KEY,JSON.stringify(recent))}catch(e){}
-  showRecent();
+  if(!r.ean&&!r.des)return;
+  recent=[r,...recent.filter(x=>rkey(x)!==rkey(r))].slice(0,MAXR);
+  storeRecent();showRecent();
+}
+function loadRecent(r){
+  for(const k of["ean","des","brand","ref","pack","w","q"])$(k).value=r[k]??"";setU(r.u);
+  lastAuto=r.ean;$("sug").hidden=true;
+  draw();setLk(`Article chargé : ${r.des||r.ean}. Vérifiez la quantité.`,"ok");$("q").focus();$("q").select();
 }
 $("rec").addEventListener("click",e=>{
-  const bt=e.target.closest("button");if(!bt)return;const r=recent[+bt.dataset.i];
-  for(const k of["ean","des","brand","ref","pack","w","q"])$(k).value=r[k]??"";setU(r.u);
-  draw();$("q").focus();$("q").select();
+  const bt=e.target.closest("button");if(!bt)return;
+  if(bt.dataset.del!=null){recent.splice(+bt.dataset.del,1);storeRecent();showRecent();return}
+  loadRecent(recent[+bt.dataset.i]);
 });
+$("recQ").addEventListener("input",e=>{e.stopPropagation();showRecent()});
+/* En tapant le début ou la fin d'un code EAN, proposer les articles récents correspondants */
+function suggest(){
+  const d=$("ean").value.replace(/\D/g,""),box=$("sug");
+  if(d.length<3||d.length>=13){box.hidden=true;return}
+  const m=recent.map((r,i)=>[r,i]).filter(([r])=>r.ean&&(r.ean.endsWith(d)||r.ean.startsWith(d))).slice(0,4);
+  box.innerHTML=m.map(([r,i])=>`<button type="button" data-i="${i}">${recBtn(r)}</button>`).join("");box.hidden=!m.length;
+}
+$("sug").addEventListener("click",e=>{const bt=e.target.closest("button");if(bt)loadRecent(recent[+bt.dataset.i])});
+$("ean").addEventListener("input",suggest);
 document.querySelector(".steps").addEventListener("click",e=>{
   const bt=e.target.closest("button");if(!bt)return;
   $("q").value=Math.max(1,(parseInt($("q").value,10)||0)+ +bt.dataset.d);draw();
 });
-$("clr").addEventListener("click",()=>{lastAuto="";lk.textContent="";for(const k of["ean","des","brand","ref","pack","w"])$(k).value="";$("q").value=1;draw();$("ean").focus()});
+$("clr").addEventListener("click",()=>{lastAuto="";$("sug").hidden=true;lk.textContent="";for(const k of["ean","des","brand","ref","pack","w"])$(k).value="";$("q").value=1;draw();$("ean").focus()});
 $("f").addEventListener("input",draw);
 let dlns;
 $("f").addEventListener("submit",async e=>{
