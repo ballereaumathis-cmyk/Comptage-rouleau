@@ -1257,7 +1257,6 @@ var OPS=[
  {g:"ba",big:"−15 %",sm:"robinetterie et hydrothérapie",t:"Robinetterie et hydrothérapie Cavally GoodHome",d:"Mitigeurs, colonnes et kits de douche Cavally. Références non reprises dans le catalogue du site.",s:"2026-12-02",e:"2027-01-05",ext:"https://www.castorama.fr/promotions/salle-de-bains/cat_id_0001468.cat",el:"Page promos salle de bains"},
  {g:"ba",big:"−15 %",sm:"dalles et lames vinyle",t:"Dalles et lames de sol vinyle",d:"Exclusivité cartes : −15 % sur une sélection de dalles et lames PVC clipsables.",s:"2026-12-02",e:"2027-01-05",cards:["m","p"],go:"#sol-souple",gl:"Voir le sol souple",fine:"Offre réservée aux détenteurs d’une carte C-Casto Max ou Casto Pro. En ligne, réservée aux porteurs de la C-Casto Max. Certaines références sont exclues : voir les conditions sur castorama.fr."},
  {g:"st",big:"−20 %",sm:"dès 1 500 € d’achats",t:"Cuisines",d:"Exclusivité cartes : −20 % dès 1 500 € d’achats sur la cuisine.",s:"2026-11-26",e:"2027-01-05",cards:["m","p"],fine:"Offre réservée aux détenteurs d’une carte C-Casto Max ou Casto Pro. Voir conditions en magasin et sur castorama.fr."},
- {g:"st",big:"15 €",sm:"offerts par tranche de 150 €",t:"Carte cadeau : 15 € offerts tous les 150 € d’achats",d:"Exclusivité cartes : 15 € offerts en carte cadeau ou e-carte par tranche de 150 € d’achats sur une même journée, en magasin et sur castorama.fr.",s:"2026-12-18",e:"2026-12-21",cards:["c","m","p"],fine:"Offre réservée aux détenteurs d’une carte C-Casto, C-Casto Max ou Casto Pro. Hors Marketplace, frais de port, services et cartes cadeaux. Non cumulable avec l’offre sapin ni avec les offres fidélité en cours. Voir conditions en magasin et sur castorama.fr."},
  {g:"st",big:"−20 %",sm:"portes de placard",t:"Portes de placard ARIUS",d:"Exclusivité cartes : −20 % sur les portes de placard ARIUS.",s:"2026-12-02",e:"2027-01-05",cards:["m","p"],fine:"Offre réservée aux détenteurs d’une carte C-Casto Max ou Casto Pro. Voir conditions en magasin et sur castorama.fr."}
 ];
 var MS=86400000;
@@ -1275,7 +1274,7 @@ function card(o,now){var s=dd(o.s),e=new Date(dd(o.e).getTime()+MS-1);if(now>e)r
 function build(){var now=new Date(),ba=OPS.filter(function(o){return o.g==="ba"}).map(function(o){return card(o,now)}).join(""),st=OPS.filter(function(o){return o.g==="st"}).map(function(o){return card(o,now)}).join("");
  var host=$("v-home"),sec=$("ops");if(!sec){sec=document.createElement("section");sec.id="ops";sec.className="ops g";sec.setAttribute("aria-labelledby","opsH");host.insertBefore(sec,$("solz"))}
  if(!ba&&!st){sec.hidden=true;return}sec.hidden=false;
- sec.innerHTML='<div class="ops-h"><h2 id="opsH">En ce moment</h2><small>Relevé sur castorama.fr le 28/12/2026. À confirmer en magasin.</small></div>'
+ sec.innerHTML='<div class="ops-h"><h2 id="opsH">En ce moment</h2><small>Relevé sur castorama.fr le 29/12/2026. À confirmer en magasin.</small></div>'
   +(ba?'<div class="ops-g"><h3>Rayon salle de bain</h3><div class="ops-l">'+ba+'</div></div>':"")
   +(st?'<div class="ops-g"><h3>Tout le magasin</h3><div class="ops-l">'+st+'</div></div>':"")}
 build();

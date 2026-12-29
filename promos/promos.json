@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28",
+ "maj": "2026-12-29",
  "offres": [
   {
    "source": "releve",
@@ -353,6 +353,20 @@
   },
   {
    "source": "releve",
+   "rayon": "Tous rayons",
+   "remise": "−10 % dès 200 €",
+   "titre": "Appli Castorama : 10 % offerts dès 200 € d’achats",
+   "detail": "10 % de remise pour toute commande d’au moins 200 € passée sur l’application mobile Castorama, avec le code APP10FID, du 29/12 (dès 8 h) au 05/01 (23 h 59).",
+   "conditions": "Uniquement sur l’application mobile et sur les produits vendus par Castorama ; identification avec une carte de fidélité valide. Hors quantités limitées, frais de livraison, services, cartes cadeaux et produits Marketplace. Non valable en magasin ni sur les commandes en cours. Non cumulable avec les remises fidélité et les offres à code promotionnel.",
+   "cartes": "C-Casto · C-Casto Max · Casto Pro",
+   "debut": "2026-12-29",
+   "fin": "2027-01-05",
+   "url": "https://www.castorama.fr/mentions-legales-promotions",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
    "rayon": "Électricité",
    "remise": "−20 %",
    "titre": "Interrupteurs et prises Dooxie Legrand",
@@ -366,5 +380,5 @@
    "lien_texte": ""
   }
  ],
- "maj_catalogue": "2026-12-28"
+ "maj_catalogue": "2026-12-29"
 }
