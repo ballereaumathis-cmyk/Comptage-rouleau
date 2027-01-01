@@ -1,20 +1,6 @@
 {
- "maj": "2026-12-30",
+ "maj": "2027-01-01",
  "offres": [
-  {
-   "source": "releve",
-   "rayon": "Chauffage",
-   "remise": "Accessoire offert",
-   "titre": "Radiateurs Noirot : passerelle intuis connect offerte",
-   "detail": "La passerelle intuis connect Noirot est offerte pour l'achat d'au moins 2 radiateurs Noirot parmi une sélection.",
-   "conditions": "L'offre s'applique au panier après l'ajout de tous les produits.",
-   "cartes": "",
-   "debut": "2026-11-09",
-   "fin": "2026-12-31",
-   "url": "https://www.castorama.fr/bonnes-affaires/offre-du-moment/cat_id_0005274.cat",
-   "lien": "",
-   "lien_texte": ""
-  },
   {
    "source": "releve",
    "rayon": "Chauffage",
@@ -116,34 +102,6 @@
   {
    "source": "releve",
    "rayon": "Outillage",
-   "remise": "Jusqu'à 20 € remboursés",
-   "titre": "Offre de remboursement Metabo",
-   "detail": "Jusqu'à 20 € remboursés pour l'achat d'un produit Metabo éligible.",
-   "conditions": "Offre limitée aux 2 000 premiers participants. Voir les conditions en bas de la fiche produit.",
-   "cartes": "",
-   "debut": "2026-10-15",
-   "fin": "2026-12-31",
-   "url": "https://www.castorama.fr/bonnes-affaires/nos-meilleures-offres-du-moment/outillage-electroportatif/cat_id_0008295.cat",
-   "lien": "",
-   "lien_texte": ""
-  },
-  {
-   "source": "releve",
-   "rayon": "Outillage",
-   "remise": "Jusqu'à 200 € remboursés",
-   "titre": "Offre de remboursement AEG",
-   "detail": "Jusqu'à 200 € remboursés pour l'achat de 1 ou 2 outils AEG.",
-   "conditions": "Voir conditions en bas de la fiche produit.",
-   "cartes": "",
-   "debut": "2026-11-01",
-   "fin": "2026-12-31",
-   "url": "https://www.castorama.fr/bonnes-affaires/offre-outillage/cat_id_0009335.cat",
-   "lien": "",
-   "lien_texte": ""
-  },
-  {
-   "source": "releve",
-   "rayon": "Outillage",
    "remise": "Batterie offerte",
    "titre": "Outils nus 18V Erbauer",
    "detail": "Une batterie Erbauer 18V 4 Ah offerte (valeur 39,90 €) pour l'achat d'un outil nu 18V Erbauer.",
@@ -186,6 +144,34 @@
   {
    "source": "releve",
    "rayon": "Outillage",
+   "remise": "30 € remboursés",
+   "titre": "Perceuse à percussion AEG 2x2 Ah 85 Nm",
+   "detail": "30 € remboursés en remboursement différé sur la perceuse à percussion AEG 2x2 Ah 85 Nm.",
+   "conditions": "Dans les magasins participant à l'opération. Non cumulable avec toutes remises et offres promotionnelles. Voir conditions en magasin et sur la fiche produit.",
+   "cartes": "",
+   "debut": "",
+   "fin": "2027-01-05",
+   "url": "https://www.castorama.fr/bonnes-affaires/cat_id_0004551.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Outillage",
+   "remise": "Coffret offert + 30 € remboursés",
+   "titre": "Perceuse visseuse à percussion AEG 18V 18SBL2-X02C : coffret d'embouts offert",
+   "detail": "Le coffret d'embouts AEG est offert avec la perceuse visseuse à percussion AEG 18V 18SBL2-X02C (1x2 Ah + 1x4 Ah), avec en plus 30 € en remboursement différé.",
+   "conditions": "La remise s'applique après l'ajout des 2 articles au panier. Conditions du remboursement en bas de la fiche produit.",
+   "cartes": "",
+   "debut": "2026-11-04",
+   "fin": "2027-01-05",
+   "url": "https://www.castorama.fr/bonnes-affaires/offre-outillage/cat_id_0009335.cat",
+   "lien": "",
+   "lien_texte": ""
+  },
+  {
+   "source": "releve",
+   "rayon": "Outillage",
    "remise": "Jusqu'à 100 € remboursés",
    "titre": "Offre de remboursement Stanley",
    "detail": "Jusqu'à 100 € remboursés sur l'achat d'un ou plusieurs produits Stanley.",
@@ -208,20 +194,6 @@
    "debut": "2026-10-15",
    "fin": "2027-01-15",
    "url": "https://www.castorama.fr/rapporteur-d-angle-de-mecanicien-inox-facom-sc-1885-00-170-mm/3148510535746_CAFR.prd",
-   "lien": "",
-   "lien_texte": ""
-  },
-  {
-   "source": "releve",
-   "rayon": "Outillage",
-   "remise": "30 € remboursés",
-   "titre": "Perceuse à percussion AEG 2x2 Ah 85 Nm",
-   "detail": "30 € remboursés en remboursement différé sur la perceuse à percussion AEG 2x2 Ah 85 Nm.",
-   "conditions": "Dans les magasins participant à l'opération. Non cumulable avec toutes remises et offres promotionnelles. Voir conditions en magasin et sur la fiche produit.",
-   "cartes": "",
-   "debut": "",
-   "fin": "",
-   "url": "https://www.castorama.fr/",
    "lien": "",
    "lien_texte": ""
   },
@@ -380,5 +352,5 @@
    "lien_texte": ""
   }
  ],
- "maj_catalogue": "2026-12-31"
+ "maj_catalogue": "2027-01-01"
 }
