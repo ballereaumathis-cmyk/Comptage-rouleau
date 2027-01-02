@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "offres": [
   {
    "source": "releve",
@@ -352,5 +352,5 @@
    "lien_texte": ""
   }
  ],
- "maj_catalogue": "2027-01-01"
+ "maj_catalogue": "2027-01-02"
 }
